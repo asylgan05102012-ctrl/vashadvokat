@@ -1,0 +1,52 @@
+# Автовыгрузка сайта на хостинг Timeweb.
+# Запускается при каждом push в ветку main, если изменились файлы в public_html/,
+# а также вручную (вкладка Actions → "Выгрузка на хостинг" → Run workflow).
+#
+# Нужны секреты репозитория (Settings → Secrets and variables → Actions):
+#   FTP_USERNAME — логин хостинга (cb786896)
+#   FTP_PASSWORD — пароль от FTP / панели Timeweb
+
+name: Выгрузка на хостинг
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public_html/**"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  FTP_HOST: vh474.timeweb.ru
+  # Папка сайта на сервере относительно корня FTP (домашней папки аккаунта).
+  REMOTE_DIR: vash-advokat-moskva.ru/public_html/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Выгрузить изменённые файлы по FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ env.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./public_html/
+          server-dir: ${{ env.REMOTE_DIR }}
+          # Файлы с паролями и настройками сервера не трогаем.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            wp-config.php
+            .env
+            .env.*
+            **/config.php
+            .htpasswd
