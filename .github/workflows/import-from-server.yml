@@ -31,32 +31,29 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: Скачать файлы сайта
+        timeout-minutes: 90
         env:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
           LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
         run: |
-          mkdir -p public_html
-          # Файлы с паролями (настройки БД и т.п.) не скачиваем — репозиторий публичный.
+          mkdir -p public_html/bitrix
+          # Сайт на 1С-Битрикс. Ядро bitrix/ (десятки тысяч системных файлов) и upload/
+          # (загруженные картинки) не скачиваем: их обновляет сам Битрикс.
+          # Берём то, что правят руками: файлы страниц в корне, local/,
+          # bitrix/templates/ (шаблоны оформления) и bitrix/php_interface/.
+          # Файлы с паролями к базе не скачиваем — репозиторий публичный.
+          COMMON="-X '.git*' -X '.ftp-deploy-sync-state.json' -X '*.log' -X '*.sql' -X '*.gz' -X '*.zip' -X '*.tar' -X '*.rar' -X 'dbconn.php' -X '.settings*.php' -X '.htpasswd' -X '.env'"
           lftp -c "
             set ftp:ssl-allow no;
             set net:max-retries 3;
             set net:timeout 30;
             open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
-            ls / ;
-            mirror --verbose --parallel=4 --delete \
-              --exclude-glob .git* \
-              --exclude-glob wp-config.php \
-              --exclude-glob .env \
-              --exclude-glob .env.* \
-              --exclude-glob config.php \
-              --exclude-glob .htpasswd \
-              --exclude-glob .ftp-deploy-sync-state.json \
-              --exclude-glob '*.log' \
-              --exclude-glob '*.sql' \
-              --exclude-glob '*.zip' \
-              --exclude-glob '*.tar.gz' \
-              '${REMOTE_DIR}' ./public_html/
+            cls -l '${REMOTE_DIR}';
+            mirror -v --parallel=8 --delete -x '^bitrix/' -x '^upload/' -x '/cache/' $COMMON '${REMOTE_DIR}' ./public_html/;
+            mirror -v --parallel=8 --delete -x '/cache/' $COMMON '${REMOTE_DIR}bitrix/templates/' ./public_html/bitrix/templates/;
+            mirror -v --parallel=8 --delete $COMMON '${REMOTE_DIR}bitrix/php_interface/' ./public_html/bitrix/php_interface/
           "
+          echo "Скачано файлов: $(find public_html -type f | wc -l), объём: $(du -sh public_html | cut -f1)"
 
       - name: Сохранить в репозиторий
         run: |

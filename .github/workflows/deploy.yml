@@ -48,5 +48,7 @@ jobs:
             wp-config.php
             .env
             .env.*
-            **/config.php
             .htpasswd
+            **/dbconn.php
+            **/.settings*.php
+            **/cache/**
