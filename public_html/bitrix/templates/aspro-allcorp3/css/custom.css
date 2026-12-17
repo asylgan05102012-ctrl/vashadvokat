@@ -1,0 +1,149 @@
+/*NOTE: This file is intended for programmers. Aspro technical support is not advised to work with him.*/
+
+/* Examples (uncomment to use):*/
+
+/* Expand site width */
+/* body .wrapper { max-width: 1400px !important;  } */
+
+/* Set site background image */
+/* body {  background: url(image_source) top no-repeat; }
+
+/* Hide compare button */
+/* a.compare_item { display: none !important;  }*/
+
+/* Блок принимает пропорции своей картинки */
+.blog-list.blog-list-template
+.blog-list__item-image-wrapper--TOP {
+    position: relative !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: var(--article-image-ratio, 3 / 2);
+}
+
+/* Ссылка занимает весь блок изображения */
+.blog-list.blog-list-template
+.blog-list__item-image-wrapper--TOP > .blog-list__item-link {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+}
+
+/* Картинка целиком, без увеличения при наведении */
+.blog-list.blog-list-template
+.blog-list__item-image-wrapper--TOP
+.blog-list__item-image {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    transform: none !important;
+}
+
+
+
+
+
+
+/* ========================================================
+   ИСПРАВЛЕНИЕ КАРТОЧЕК В НОВОСТЯХ: БЕЗ ПОЛЕЙ И ИСКАЖЕНИЙ
+   ======================================================== */
+
+/* 1. Общие стили для всех карточек */
+.news-list .news-list__item {
+    background: #0f1826 !important;
+    border: 1px solid rgba(197, 162, 101, 0.25) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 2. Контейнер картинки: пропорция строго под баннеры без полей */
+.news-list .news-list__item-image-wrapper,
+.news-list .news-list__item-image-wrapper--TOP,
+.news-list .news-list__item-image-wrapper--BG {
+    position: relative !important;
+    width: 100% !important;
+    height: 0 !important;
+    padding-top: 52% !important; /* Идеальная высота: убирает поля сверху и снизу */
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    background-color: transparent !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* 3. Картинка занимает всю область без черных полос */
+.news-list .news-list__item-image,
+.news-list .news-list__item-image--absolute {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* 4. Исправление первой большой карточки (убираем спец-режим фона) */
+.news-list .news-list__wrapper:first-child .news-list__item {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+}
+
+.news-list .news-list__wrapper:first-child .news-list__item-image-wrapper--BG {
+    position: relative !important;
+    padding-top: 52% !important;
+    height: 0 !important;
+}
+
+.news-list .news-list__wrapper:first-child .news-list__item-text-wrapper,
+.news-list .news-list__wrapper:first-child .news-list__item-text-wrapper--BOTTOM {
+    position: relative !important;
+    inset: auto !important;
+    background: #0f1826 !important;
+    padding: 18px 20px !important;
+    flex-grow: 1 !important;
+}
+
+/* 5. Текстовый блок и типографика */
+.news-list .news-list__item-text-wrapper {
+    background: #0f1826 !important;
+    padding: 18px 20px !important;
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+}
+
+.news-list .news-list__item-title a {
+    color: #f1f5f9 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+}
+
+.news-list .news-list__item:hover .news-list__item-title a {
+    color: #c5a265 !important;
+}
+
+.news-list .news-list__item-period-date {
+    color: #8b9bb4 !important;
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
+}

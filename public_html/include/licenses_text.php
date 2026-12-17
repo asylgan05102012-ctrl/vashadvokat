@@ -1,0 +1,1 @@
+<i>Я даю свое согласие на обработку персональных данных в соответствии с <a href="/include/politika-konfidentsialnosti.php">Политикой конфиденциальности</a>&nbsp;и <a href="/include/licenses_detail.php">Согласием на обработку ПДн</a></i>

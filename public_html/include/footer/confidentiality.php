@@ -1,0 +1,2 @@
+<a class="color_999 dark_link" href="<?=SITE_DIR?>include/politika-konfidentsialnosti.php">Политика конфиденциальности</a><br>
+<a class="color_999 dark_link" href="<?=SITE_DIR?>include/licenses_detail.php">Согласие на обработку персональных данных</a>

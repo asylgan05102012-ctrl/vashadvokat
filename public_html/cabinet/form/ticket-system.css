@@ -1,0 +1,697 @@
+/**
+ * Тикет-система ЛК — изолированные стили (не ломают шаблон сайта)
+ * Обёртка: .cabinet-ticket-ui
+ */
+.cabinet-ticket-ui {
+	--ct-bg-page: #ebe9e4;
+	--ct-bg-card: #faf9f7;
+	--ct-bg-elevated: #ffffff;
+	--ct-border: #b8b5ad;
+	--ct-border-soft: #d4d1c9;
+	--ct-text: #1a1a1a;
+	--ct-text-muted: #5c5a54;
+	--ct-accent: #2c5282;
+	--ct-accent-hover: #1e3a5f;
+	--ct-user-msg: #e8eef6;
+	--ct-admin-msg: #f3efe6;
+	--ct-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+	--ct-radius: 10px;
+	--ct-font: inherit;
+	color: var(--ct-text);
+	font-family: var(--ct-font);
+	box-sizing: border-box;
+}
+
+.cabinet-ticket-ui *,
+.cabinet-ticket-ui *::before,
+.cabinet-ticket-ui *::after {
+	box-sizing: inherit;
+}
+
+/* Фон зоны — не «сливается» с белым шаблоном */
+.cabinet-ticket-ui.cabinet-ticket-page {
+	background: var(--ct-bg-page);
+	margin: 0 -12px 24px;
+	padding: 24px 16px 32px;
+	border-radius: var(--ct-radius);
+	border: 1px solid var(--ct-border-soft);
+}
+
+@media (min-width: 768px) {
+	.cabinet-ticket-ui.cabinet-ticket-page {
+		margin-left: 0;
+		margin-right: 0;
+		padding: 28px 28px 36px;
+	}
+}
+
+.cabinet-ticket-ui .cabinet-ticket-page__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 22px;
+	padding-bottom: 16px;
+	border-bottom: 2px solid var(--ct-border);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-page__title {
+	margin: 0;
+	font-size: 1.55rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ct-text);
+}
+
+/* Карточка тикета (страница детали) — внутри .cabinet-ticket-page */
+.cabinet-ticket-ui .cabinet-ticket-card {
+	background: var(--ct-bg-card);
+	border: 1px solid var(--ct-border);
+	border-radius: var(--ct-radius);
+	box-shadow: var(--ct-shadow);
+	padding: 24px 20px 32px;
+	margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+	.cabinet-ticket-ui .cabinet-ticket-card {
+		padding: 28px 32px 36px;
+	}
+}
+
+.cabinet-ticket-ui .cabinet-ticket-card > h2 {
+	margin: 0 0 8px;
+	font-size: 1.4rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-card > h3 {
+	margin: 28px 0 14px;
+	font-size: 1.05rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--ct-text-muted);
+	border-left: 4px solid var(--ct-accent);
+	padding-left: 12px;
+}
+
+/* Ссылки навигации */
+.cabinet-ticket-ui .cabinet-ticket-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 18px;
+	font-weight: 600;
+	color: var(--ct-accent);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: color 0.15s, border-color 0.15s;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-back:hover {
+	color: var(--ct-accent-hover);
+	border-bottom-color: var(--ct-accent-hover);
+}
+
+/* Фильтры */
+.cabinet-ticket-ui .cabinet-ticket-filter {
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border-soft);
+	border-radius: var(--ct-radius);
+	padding: 16px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-filter__row {
+	display: grid;
+	grid-template-columns: 2fr repeat(3, 1fr) auto;
+	gap: 12px;
+	align-items: end;
+}
+
+@media (max-width: 1024px) {
+	.cabinet-ticket-ui .cabinet-ticket-filter__row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Поля ввода — всегда видимая граница */
+.cabinet-ticket-ui .form-control {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--ct-text);
+	background-color: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border);
+	border-radius: 8px;
+	transition: border-color 0.15s, box-shadow 0.15s;
+	-webkit-text-fill-color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .form-control:focus {
+	outline: none;
+	border-color: var(--ct-accent);
+	box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.2);
+	background-color: #ffffff;
+	color: var(--ct-text);
+	-webkit-text-fill-color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .form-control:hover,
+.cabinet-ticket-ui .form-control:active {
+	background-color: #ffffff;
+	color: var(--ct-text);
+	-webkit-text-fill-color: var(--ct-text);
+}
+
+.cabinet-ticket-ui select.form-control,
+.cabinet-ticket-ui select.form-control option {
+	background-color: #ffffff !important;
+	color: #1a1a1a !important;
+}
+
+.cabinet-ticket-ui textarea.form-control::placeholder,
+.cabinet-ticket-ui input.form-control::placeholder {
+	color: #7a776f;
+	opacity: 1;
+}
+
+.cabinet-ticket-ui textarea.form-control {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Кнопки */
+.cabinet-ticket-ui .btn.btn-default {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 20px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #fff !important;
+	background: var(--ct-accent) !important;
+	border: 1px solid var(--ct-accent) !important;
+	border-radius: 8px;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.cabinet-ticket-ui .btn.btn-default:hover {
+	background: var(--ct-accent-hover) !important;
+	border-color: var(--ct-accent-hover) !important;
+}
+
+.cabinet-ticket-ui .btn.btn-default:active {
+	transform: translateY(1px);
+}
+
+/* Список тикетов */
+.cabinet-ticket-ui .cabinet-ticket-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 8px 0 24px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: stretch;
+	gap: 16px;
+	padding: 16px 18px;
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border);
+	border-radius: var(--ct-radius);
+	text-decoration: none;
+	color: var(--ct-text) !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item:hover {
+	border-color: var(--ct-accent);
+	box-shadow: var(--ct-shadow);
+	transform: translateY(-1px);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__subject {
+	font-weight: 700;
+	font-size: 1.02rem;
+	line-height: 1.35;
+	margin-bottom: 6px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	font-size: 13px;
+	color: var(--ct-text-muted);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__meta span {
+	display: inline-flex;
+	align-items: center;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__meta span::before {
+	content: "";
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--ct-border);
+	margin-right: 8px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__meta span:first-child::before {
+	display: none;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-item__right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-badge {
+	display: inline-block;
+	max-width: 220px;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	color: var(--ct-text);
+	background: #e2e8f0;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-priority {
+	display: inline-block;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff !important;
+	border-radius: 999px;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+	box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Пагинация */
+.cabinet-ticket-ui .cabinet-ticket-pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 28px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-pager__item {
+	min-width: 40px;
+	padding: 8px 12px;
+	text-align: center;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--ct-text);
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border);
+	border-radius: 8px;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-pager__item:hover {
+	border-color: var(--ct-accent);
+	color: var(--ct-accent);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-pager__item.active {
+	background: var(--ct-accent);
+	border-color: var(--ct-accent);
+	color: #fff !important;
+}
+
+/* Блок создания */
+.cabinet-ticket-ui .cabinet-ticket-create {
+	margin-top: 8px;
+	padding: 22px;
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border);
+	border-radius: var(--ct-radius);
+	box-shadow: var(--ct-shadow);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-create > h3 {
+	margin: 0 0 18px;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--ct-text);
+	border-bottom: 2px solid var(--ct-border-soft);
+	padding-bottom: 12px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-create__row {
+	display: grid;
+	grid-template-columns: 2fr repeat(2, 1fr);
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+@media (max-width: 1024px) {
+	.cabinet-ticket-ui .cabinet-ticket-create__row {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cabinet-ticket-ui .cabinet-ticket-create__files {
+	margin: 14px 0;
+	padding: 14px;
+	background: var(--ct-bg-page);
+	border: 1px dashed var(--ct-border);
+	border-radius: 8px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-create__files label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ct-text-muted);
+	margin-bottom: 8px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-create__files input[type="file"] {
+	font-size: 14px;
+	width: 100%;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 16px 0 18px;
+	padding: 12px 14px;
+	background: var(--ct-bg-page);
+	border-radius: 8px;
+	border: 1px solid var(--ct-border-soft);
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-consent input[type="checkbox"] {
+	margin-top: 3px;
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-consent a {
+	color: var(--ct-accent);
+	font-weight: 600;
+}
+
+/* Карточка: мета */
+.cabinet-ticket-ui .cabinet-ticket-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin: 12px 0 20px;
+	padding: 12px 14px;
+	background: var(--ct-bg-page);
+	border: 1px solid var(--ct-border-soft);
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-card__meta > span:not(.cabinet-ticket-badge):not(.cabinet-ticket-priority) {
+	color: var(--ct-text-muted);
+	font-weight: 500;
+}
+
+/* Форма статуса */
+.cabinet-ticket-ui .cabinet-ticket-status-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	max-width: 560px;
+	margin-bottom: 20px;
+	padding: 14px;
+	background: var(--ct-bg-page);
+	border-radius: 8px;
+	border: 1px solid var(--ct-border-soft);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-status-form .form-control {
+	max-width: 280px;
+}
+
+/* Сообщения */
+.cabinet-ticket-ui .cabinet-ticket-messages {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 12px 0 24px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message {
+	padding: 16px 18px;
+	border-radius: var(--ct-radius);
+	border: 1px solid var(--ct-border);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message.is-user {
+	background: var(--ct-user-msg);
+	border-left: 5px solid #4a6fa5;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message.is-admin {
+	background: var(--ct-admin-msg);
+	border-left: 5px solid #8b6914;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	margin-bottom: 10px;
+	font-size: 13px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__top strong {
+	font-size: 14px;
+	color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__top span {
+	color: var(--ct-text-muted);
+	white-space: nowrap;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__text {
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__files a {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ct-accent) !important;
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border-soft);
+	border-radius: 6px;
+	text-decoration: none;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-message__files a:hover {
+	border-color: var(--ct-accent);
+	background: #fff;
+}
+
+/* Форма ответа */
+.cabinet-ticket-ui .cabinet-ticket-reply {
+	margin-top: 8px;
+	padding: 18px;
+	background: var(--ct-bg-page);
+	border: 1px solid var(--ct-border);
+	border-radius: var(--ct-radius);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-reply__files {
+	margin: 12px 0 16px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-reply__files input[type="file"] {
+	font-size: 14px;
+}
+
+/* Журнал */
+.cabinet-ticket-ui .cabinet-ticket-audit {
+	background: var(--ct-bg-elevated);
+	border: 1px solid var(--ct-border);
+	border-radius: var(--ct-radius);
+	overflow: hidden;
+	margin-top: 8px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__head {
+	display: none;
+}
+
+@media (min-width: 900px) {
+	.cabinet-ticket-ui .cabinet-ticket-audit__head {
+		display: grid;
+		grid-template-columns: 150px 1fr 100px 140px;
+		gap: 12px;
+		padding: 12px 16px;
+		font-size: 11px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--ct-text-muted);
+		background: var(--ct-bg-page);
+		border-bottom: 2px solid var(--ct-border);
+	}
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__item {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 6px;
+	padding: 14px 16px;
+	font-size: 13px;
+	border-bottom: 1px solid var(--ct-border-soft);
+}
+
+@media (min-width: 900px) {
+	.cabinet-ticket-ui .cabinet-ticket-audit__item {
+		grid-template-columns: 150px 1fr 100px 140px;
+		align-items: start;
+		gap: 12px;
+	}
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__item:nth-child(even) {
+	background: rgba(0, 0, 0, 0.02);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__item:last-child {
+	border-bottom: none;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__date {
+	font-weight: 600;
+	color: var(--ct-text);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__action {
+	font-family: ui-monospace, monospace;
+	font-size: 12px;
+	color: var(--ct-accent);
+	word-break: break-all;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__actor,
+.cabinet-ticket-ui .cabinet-ticket-audit__ip {
+	color: var(--ct-text-muted);
+	font-size: 12px;
+}
+
+/* Алерты внутри блока */
+.cabinet-ticket-ui .alert {
+	border-radius: 8px;
+	border-width: 1px;
+	border-style: solid;
+	padding: 12px 16px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.cabinet-ticket-ui .alert-danger {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #991b1b;
+}
+
+.cabinet-ticket-ui .alert-success {
+	background: #f0fdf4;
+	border-color: #bbf7d0;
+	color: #166534;
+}
+
+.cabinet-ticket-ui .alert-info {
+	background: #eff6ff;
+	border-color: #bfdbfe;
+	color: #1e40af;
+}
+
+.cabinet-ticket-ui .alert-warning {
+	background: #fffbeb;
+	border-color: #fde68a;
+	color: #92400e;
+}
+
+/* DEBUG */
+.cabinet-ticket-ui .cabinet-ticket-debug-pre {
+	white-space: pre-wrap;
+	background: #1e293b;
+	color: #a5f3fc;
+	padding: 16px;
+	border-radius: var(--ct-radius);
+	max-height: 480px;
+	overflow: auto;
+	font-size: 12px;
+	line-height: 1.45;
+	border: 1px solid #334155;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-nav {
+	margin: 0 0 12px;
+}
+
+.cabinet-ticket-ui .cabinet-ticket-admin__title {
+	margin: 0 0 16px;
+	font-size: 1.45rem;
+	font-weight: 700;
+	padding-bottom: 14px;
+	border-bottom: 2px solid var(--ct-border);
+}
+
+.cabinet-ticket-ui .cabinet-ticket-audit__detail {
+	display: block;
+	margin-top: 6px;
+	font-size: 12px;
+	color: var(--ct-text-muted);
+	font-family: ui-monospace, monospace;
+	word-break: break-word;
+}
