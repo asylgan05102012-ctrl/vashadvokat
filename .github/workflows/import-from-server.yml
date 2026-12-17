@@ -37,9 +37,12 @@ jobs:
         run: |
           mkdir -p public_html
           # Файлы с паролями (настройки БД и т.п.) не скачиваем — репозиторий публичный.
-          lftp -e "
+          lftp -c "
             set ftp:ssl-allow no;
             set net:max-retries 3;
+            set net:timeout 30;
+            open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
+            ls / ;
             mirror --verbose --parallel=4 --delete \
               --exclude-glob .git* \
               --exclude-glob wp-config.php \
@@ -52,9 +55,8 @@ jobs:
               --exclude-glob '*.sql' \
               --exclude-glob '*.zip' \
               --exclude-glob '*.tar.gz' \
-              '${REMOTE_DIR}' ./public_html/;
-            quit
-          " -u "$FTP_USERNAME" --env-password "$FTP_HOST"
+              '${REMOTE_DIR}' ./public_html/
+          "
 
       - name: Сохранить в репозиторий
         run: |
