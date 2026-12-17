@@ -3,8 +3,8 @@
 # а также вручную (вкладка Actions → "Выгрузка на хостинг" → Run workflow).
 #
 # Нужны секреты репозитория (Settings → Secrets and variables → Actions):
-#   FTP_USERNAME — логин хостинга (cb786896)
-#   FTP_PASSWORD — пароль от FTP / панели Timeweb
+#   FTP_USERNAME — (необязательно) логин, по умолчанию cb786896
+#   SSH_PASSWORD — пароль от аккаунта Timeweb (SSH/FTP)
 
 name: Выгрузка на хостинг
 
@@ -35,8 +35,8 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ env.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
+          username: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          password: ${{ secrets.SSH_PASSWORD }}
           protocol: ftp
           local-dir: ./public_html/
           server-dir: ${{ env.REMOTE_DIR }}

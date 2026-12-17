@@ -2,7 +2,7 @@
 # Запускается только вручную: Actions → "Загрузка с хостинга" → Run workflow.
 # Коммит делается от имени github-actions и НЕ запускает автовыгрузку обратно.
 #
-# Нужны те же секреты, что и для выгрузки: FTP_USERNAME, FTP_PASSWORD.
+# Нужен тот же секрет, что и для выгрузки: SSH_PASSWORD.
 
 name: Загрузка с хостинга
 
@@ -32,8 +32,8 @@ jobs:
 
       - name: Скачать файлы сайта
         env:
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
         run: |
           mkdir -p public_html
           # Файлы с паролями (настройки БД и т.п.) не скачиваем — репозиторий публичный.

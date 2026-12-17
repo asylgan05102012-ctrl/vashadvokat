@@ -15,7 +15,6 @@
 
 | Имя | Значение |
 |---|---|
-| `FTP_USERNAME` | логин хостинга |
-| `FTP_PASSWORD` | пароль FTP (из панели Timeweb) |
+| `SSH_PASSWORD` | пароль аккаунта Timeweb (SSH/FTP) |
 
 Если папка сайта на сервере называется не `vash-advokat-moskva.ru/public_html`, поменяйте `REMOTE_DIR` в обоих файлах в `.github/workflows/`.
