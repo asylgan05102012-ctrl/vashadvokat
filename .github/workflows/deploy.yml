@@ -147,7 +147,7 @@ jobs:
           sleep 5; curl -s -o /dev/null https://vash-advokat-moskva.ru/; sleep 3
           for u in / /services/ /company/staff/; do
             curl -sL -A "Mozilla/5.0" "https://vash-advokat-moskva.ru$u" -o p.html -w "$u -> HTTP %{http_code}\n"
-            echo "  схема: $(grep -oE 'theme-(light|dark|default)' p.html | head -1)"
+            echo "  схема: $(grep -oE '<body[^>]*>' p.html | grep -oE 'theme-(light|dark|default)' | head -1)"
             css=$(grep -oE 'href="/bitrix/cache/css/[^"]*template_[^"]*"' p.html | head -1 | cut -d'"' -f2)
             [ -n "$css" ] && echo "  индиго в стилях: $(curl -s "https://vash-advokat-moskva.ru$css" | grep -c '1d273f')"
             echo "  title: $(grep -oE '<title>[^<]*' p.html | head -1 | cut -c8-)"
@@ -156,6 +156,4 @@ jobs:
           done
           curl -s -o /dev/null -w "410-проверка /info/more/1c/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/info/more/1c/
           curl -s -o /dev/null -w "301-проверка /docs/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/docs/
-          for f in va-diag-*.php; do [ -f "public_html/$f" ] || continue; done
-          ls public_html/va-diag-*.php 2>/dev/null | while read f; do echo "=== diag"; curl -s "https://vash-advokat-moskva.ru/$(basename $f)"; done
           curl -s https://vash-advokat-moskva.ru/sitemap.xml | grep -c '<loc>' | sed 's/^/sitemap.xml адресов: /'
