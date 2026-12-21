@@ -423,7 +423,7 @@ class VaSeo
 			// --- правки интерфейса (соцсети в шапке, cookie-плашка)
 			$pos = strripos($content, '</body>');
 			if ($pos !== false) {
-				$content = substr_replace($content, self::frontFixes(), $pos, 0);
+				$content = substr_replace($content, self::frontFixes() . self::newYear(), $pos, 0);
 			}
 
 			// --- lazy-загрузка картинок (первые 3 — без lazy, чтобы не тормозить первый экран)
@@ -497,6 +497,120 @@ class VaSeo
 })();
 </script>
 JS;
+	}
+
+	/** Новогоднее оформление: шапка Деда Мороза на логотипе и снег. С 1 декабря по 15 января. */
+	protected static function isNewYearSeason()
+	{
+		$m = (int)date('n');
+		$d = (int)date('j');
+		return $m === 12 || ($m === 1 && $d <= 15);
+	}
+
+	protected static function newYear()
+	{
+		if (!self::isNewYearSeason()) {
+			return '';
+		}
+		$js = <<<'JS'
+<script data-skip-moving="true">
+(function () {
+	var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+	if (!(m === 12 || (m === 1 && d <= 15))) return;
+	var HAT = 'data:image/svg+xml;base64,__HAT__';
+	var st = document.createElement('style');
+	st.textContent = '.va-hat{position:absolute;pointer-events:none;z-index:5;background:url("' + HAT + '") no-repeat center/contain;transform:rotate(24deg);transform-origin:50% 85%}'
+		+ '#va-snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2500}';
+	(document.head || document.documentElement).appendChild(st);
+
+	// Шапка Деда Мороза на логотипе
+	var queued = false;
+	function hats() {
+		queued = false;
+		var imgs = document.querySelectorAll('.logo a img');
+		for (var i = 0; i < imgs.length; i++) {
+			var img = imgs[i], a = img.closest('a');
+			if (!a) continue;
+			var h = null;
+			for (var j = 0; j < a.children.length; j++) if (a.children[j].classList.contains('va-hat')) h = a.children[j];
+			if (!h) {
+				h = document.createElement('span');
+				h.className = 'va-hat';
+				h.setAttribute('aria-hidden', 'true');
+				if (getComputedStyle(a).position === 'static') a.style.position = 'relative';
+				a.appendChild(h);
+				if (!img.complete) img.addEventListener('load', queue);
+			}
+			var w = img.offsetWidth, ht = img.offsetHeight;
+			if (!w || !ht) { h.style.display = 'none'; continue; }
+			var hw = Math.round(w * 0.26);
+			h.style.display = '';
+			h.style.width = hw + 'px';
+			h.style.height = Math.round(hw * 56 / 64) + 'px';
+			h.style.left = Math.round(img.offsetLeft + w * 0.095) + 'px';
+			h.style.top = Math.round(img.offsetTop - ht * 0.16) + 'px';
+		}
+	}
+	function queue() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(hats); } }
+	hats();
+	document.addEventListener('DOMContentLoaded', queue);
+	window.addEventListener('load', queue);
+	window.addEventListener('resize', queue);
+	window.addEventListener('scroll', queue, { passive: true });
+	if (window.MutationObserver) new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+
+	// Снег
+	function snow() {
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (document.getElementById('va-snow')) return;
+		var c = document.createElement('canvas');
+		c.id = 'va-snow';
+		c.setAttribute('aria-hidden', 'true');
+		document.body.appendChild(c);
+		var ctx = c.getContext('2d');
+		if (!ctx) return;
+		var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+		function size() {
+			W = window.innerWidth; H = window.innerHeight;
+			c.width = W * dpr; c.height = H * dpr;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+		size();
+		window.addEventListener('resize', size);
+		var n = W < 768 ? 35 : 70, f = [];
+		for (var i = 0; i < n; i++) {
+			f.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2,
+				s: 0.35 + Math.random() * 0.9, w: Math.random() * 6.283, o: 0.35 + Math.random() * 0.5 });
+		}
+		var last = 0;
+		function tick(t) {
+			requestAnimationFrame(tick);
+			if (document.hidden) { last = t; return; }
+			var dt = last ? Math.min((t - last) / 16.7, 3) : 1;
+			last = t;
+			ctx.clearRect(0, 0, W, H);
+			for (var i = 0; i < f.length; i++) {
+				var p = f[i];
+				p.y += p.s * dt;
+				p.w += 0.012 * dt;
+				p.x += Math.sin(p.w) * 0.4 * dt;
+				if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; }
+				if (p.x > W + 5) p.x = -5;
+				if (p.x < -5) p.x = W + 5;
+				ctx.beginPath();
+				ctx.fillStyle = 'rgba(255,255,255,' + p.o + ')';
+				ctx.arc(p.x, p.y, p.r, 0, 6.283);
+				ctx.fill();
+			}
+		}
+		requestAnimationFrame(tick);
+	}
+	function startSnow() { setTimeout(snow, 800); }
+	if (document.readyState === 'complete') startSnow(); else window.addEventListener('load', startSnow);
+})();
+</script>
+JS;
+		return str_replace('__HAT__', 'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA1NiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2UwMjgzZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2EzMTAxZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0idyIgY3g9Ii40IiBjeT0iLjM1IiByPSIuNyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGZlNmVlIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik05IDQyIEMgMTEgMjQsIDI0IDksIDQzIDYgQyA1MCA1LCA1NiA4LCA1NiAxNCBDIDU1IDIwLCA1MSAyNywgNTEgNDIgWiIgZmlsbD0idXJsKCNyKSIvPgo8cGF0aCBkPSJNNDMgNiBDIDUwIDUsIDU2IDgsIDU2IDE0IEMgNTQgMTIsIDUwIDExLCA0NiAxMiBaIiBmaWxsPSIjOGMwZDFhIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMyIgeT0iMzgiIHdpZHRoPSI1NCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9InVybCgjdykiLz4KPGNpcmNsZSBjeD0iNTYiIGN5PSIxNCIgcj0iNi41IiBmaWxsPSJ1cmwoI3cpIi8+Cjwvc3ZnPgo=', $js);
 	}
 
 	protected static function isArticlePage($path)
