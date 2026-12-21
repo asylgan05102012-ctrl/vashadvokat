@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Архивные копии
         run: |
-          curl -s "https://web.archive.org/cdx/search/cdx?url=vash-advokat-moskva.ru/*&output=json&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=digest&limit=200" -o cdx.json || true
+          curl -s "https://web.archive.org/cdx/search/cdx?url=vash-advokat-moskva.ru*&matchType=prefix&from=2025&output=json&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=mimetype:text/html&collapse=digest&limit=500" -o cdx.json || true
           python3 - <<'EOF'
           import json
           try:
@@ -23,10 +23,11 @@ jobs:
               rows=[]; print('cdx error',e)
           html=[r for r in rows if 'html' in r[3]]
           print('всего снимков:',len(rows),'html:',len(html))
+          html.sort()
           for r in html[-25:]: print(r)
           open('snaps.txt','w').write('\n'.join(r[0]+' '+r[1] for r in html))
           EOF
-          tail -n 12 snaps.txt | while read ts url; do
+          sort snaps.txt | tail -n 12 | while read ts url; do
             echo "================ $ts $url"
             curl -sL "https://web.archive.org/web/${ts}id_/${url}" -o s.html
             echo "размер: $(wc -c < s.html)"
