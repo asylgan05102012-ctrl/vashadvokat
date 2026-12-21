@@ -1,0 +1,42 @@
+# Временная диагностика: как выглядел сайт раньше (по архиву web.archive.org).
+name: Диагностика цвета
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/diag.yml"
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Архивные копии
+        run: |
+          curl -s "https://web.archive.org/cdx/search/cdx?url=vash-advokat-moskva.ru/*&output=json&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=digest&limit=200" -o cdx.json || true
+          python3 - <<'EOF'
+          import json
+          try:
+              rows=json.load(open('cdx.json'))[1:]
+          except Exception as e:
+              rows=[]; print('cdx error',e)
+          html=[r for r in rows if 'html' in r[3]]
+          print('всего снимков:',len(rows),'html:',len(html))
+          for r in html[-25:]: print(r)
+          open('snaps.txt','w').write('\n'.join(r[0]+' '+r[1] for r in html))
+          EOF
+          tail -n 12 snaps.txt | while read ts url; do
+            echo "================ $ts $url"
+            curl -sL "https://web.archive.org/web/${ts}id_/${url}" -o s.html
+            echo "размер: $(wc -c < s.html)"
+            grep -oE '<body[^>]*>' s.html | grep -oE 'theme-[a-z]+|header_fill_[a-z]+|fill_bg_[a-z]*' | tr '\n' ' '; echo
+            grep -oE -- '--theme-(base|more)-color[a-z-]*:[^;]{0,30}' s.html | sort -u | tr '\n' ' '; echo
+            grep -oE 'themes/[a-z0-9_]+/colors[^"]*' s.html | sort -u
+          done
+
+      - name: Текущие настройки цвета на сайте
+        run: |
+          curl -sL -A "Mozilla/5.0" https://vash-advokat-moskva.ru/ -o now.html
+          grep -oE '<body[^>]*>' now.html | grep -oE 'theme-[a-z]+|header_fill_[a-z]+|fill_bg_[a-z]*' | tr '\n' ' '; echo
+          grep -oE -- '--theme-(base|more)-color[a-z-]*:[^;]{0,30}' now.html | sort -u | tr '\n' ' '; echo
