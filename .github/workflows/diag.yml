@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: setTheme.php
+        run: |
+          for i in 1 2 3 4 5; do curl -s -o /dev/null -w "setTheme -> %{http_code} %{content_type} %{time_total}s\n" "https://vash-advokat-moskva.ru/bitrix/templates/aspro-allcorp3/js/setTheme.php?site_id=s1&site_dir=/"; sleep 2; done
+          curl -s "https://vash-advokat-moskva.ru/bitrix/templates/aspro-allcorp3/js/setTheme.php?site_id=s1&site_dir=/" | head -c 400; echo
       - name: Браузер
         run: |
           sleep 20
