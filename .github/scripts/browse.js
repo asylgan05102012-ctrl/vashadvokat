@@ -24,6 +24,7 @@ fs.mkdirSync(out, { recursive: true });
         await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
       }
       const scripts = []; const errors = [];
+      page.on('response', (r) => { if (r.status() >= 400) errors.push('HTTP ' + r.status() + ' ' + r.url().slice(0, 200)); });
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message.slice(0, 200)));
       page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
       page.on('request', (r) => { if (r.resourceType() === 'script') scripts.push(r.url()); });
