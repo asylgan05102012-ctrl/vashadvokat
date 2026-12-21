@@ -145,7 +145,7 @@ jobs:
         continue-on-error: true
         run: |
           sleep 5; curl -s -o /dev/null https://vash-advokat-moskva.ru/; sleep 3
-          for u in / /services/ /company/staff/; do
+          for u in / /services/ /company/staff/ / /services/; do
             curl -sL -A "Mozilla/5.0" "https://vash-advokat-moskva.ru$u" -o p.html -w "$u -> HTTP %{http_code}\n"
             echo "  схема: $(grep -oE '<body[^>]*>' p.html | grep -oE 'theme-(light|dark|default)' | head -1)"
             css=$(grep -oE 'href="/bitrix/cache/css/[^"]*template_[^"]*"' p.html | head -1 | cut -d'"' -f2)

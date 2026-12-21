@@ -63,9 +63,8 @@ class VaSeo
 		if ($method !== 'GET' && $method !== 'HEAD') {
 			return false;
 		}
-		// AJAX и фоновые запросы композитного режима Битрикса (bxrand, BX-ACTION-TYPE) не трогаем
-		if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || !empty($_REQUEST['bxajaxid']) || !empty($_REQUEST['ajax']) || !empty($_REQUEST['AJAX_CALL'])
-			|| isset($_GET['bxrand']) || !empty($_SERVER['HTTP_BX_ACTION_TYPE']) || !empty($_SERVER['HTTP_BX_CACHE_MODE']) || !empty($_SERVER['HTTP_BX_REF'])) {
+		// Фоновые запросы композита (bxrand) НЕ исключаем: именно они сохраняют страницу в кэш.
+		if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || !empty($_REQUEST['bxajaxid']) || !empty($_REQUEST['ajax']) || !empty($_REQUEST['AJAX_CALL'])) {
 			return false;
 		}
 		return true;
