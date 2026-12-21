@@ -156,4 +156,6 @@ jobs:
           done
           curl -s -o /dev/null -w "410-проверка /info/more/1c/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/info/more/1c/
           curl -s -o /dev/null -w "301-проверка /docs/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/docs/
+          for f in va-diag-*.php; do [ -f "public_html/$f" ] || continue; done
+          ls public_html/va-diag-*.php 2>/dev/null | while read f; do echo "=== diag"; curl -s "https://vash-advokat-moskva.ru/$(basename $f)"; done
           curl -s https://vash-advokat-moskva.ru/sitemap.xml | grep -c '<loc>' | sed 's/^/sitemap.xml адресов: /'
