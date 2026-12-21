@@ -1,0 +1,41 @@
+# Временная диагностика шапки, cookie-плашки и скорости.
+name: Диагностика
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/diag.yml"
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Страницы
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+          curl -sL -A "$UA" https://vash-advokat-moskva.ru/ -o home.html
+          curl -sL -A "$UA" https://vash-advokat-moskva.ru/company/ -o company.html
+          curl -sIL -A "$UA" https://vash-advokat-moskva.ru/company/index.php | grep -iE "^(HTTP|location)"
+          for f in home company; do
+            echo "================ $f: размер $(wc -c < $f.html)"
+            echo "--- Войти/кабинет:"
+            grep -noE '.{200}(Войти|Личный кабинет).{200}' $f.html | head -6
+            echo "--- Дзен:"
+            grep -noiE '.{300}(dzen|zen\.yandex).{200}' $f.html | head -4
+          done
+          echo "--- cookie (главная):"
+          grep -noiE '.{250}cookie.{250}' home.html | head -12
+          echo "--- скрипты с cookie:"
+          grep -oE 'src="[^"]+\.js[^"]*"' home.html | head -60
+          echo "--- соцсети шапка: блоки"
+          grep -noE 'class="[^"]*(social|soc-)[^"]*"' home.html | head -30
+
+      - uses: actions/checkout@v4
+      - name: Скорость (PageSpeed)
+        run: |
+          for s in mobile desktop; do
+            curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://vash-advokat-moskva.ru/&strategy=$s&category=performance" -o ps-$s.json
+            python3 .github/scripts/ps.py "$s"
+          done
