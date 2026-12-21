@@ -23,7 +23,7 @@ jobs:
           node-version: 20
       - name: Браузер
         run: |
-          sleep 100
+          sleep 5
           npm i --no-save --silent puppeteer@23 lighthouse@12 >/dev/null 2>&1
           node .github/scripts/browse.js
       - name: Lighthouse

@@ -3,7 +3,7 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 
 const SITE = 'https://vash-advokat-moskva.ru';
-const pages = ['/', '/company/', '/', '/services/'];
+const pages = ['/', '/company/'];
 const views = {
   wide: { width: 1920, height: 1000, deviceScaleFactor: 1, isMobile: false },
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false },
@@ -72,6 +72,8 @@ fs.mkdirSync(out, { recursive: true });
         return res;
       });
       info.loadMs = loadMs; info.errors = errors;
+      info.logo = await page.evaluate(() => { const im = [...document.querySelectorAll('.logo a img')].find(i => i.offsetWidth > 0); if (!im) return null; const r = im.getBoundingClientRect(); const h = im.closest('a').querySelector('.va-hat'); const hr = h ? h.getBoundingClientRect() : null; return { src: im.currentSrc || im.src, nw: im.naturalWidth, nh: im.naturalHeight, x: r.x, y: r.y, w: r.width, h: r.height, hat: hr && { x: hr.x, y: hr.y, w: hr.width, h: hr.height } }; });
+      if (info.logo) { const el = await page.$('.logo a img'); try { const r = info.logo; await page.screenshot({ path: `${out}/${tag}-logo.png`, clip: { x: Math.max(0, r.x - 30), y: Math.max(0, r.y - 30), width: r.w + 60, height: r.h + 60 } }); } catch (e) {} }
       info.zenVisible = await page.evaluate(() => { const a = document.querySelector('header a[href*="dzen"]'); if (!a) return null; const r = a.getBoundingClientRect(); return r.width > 0 && getComputedStyle(a).visibility !== 'hidden'; });
       info.popupTimeout = await page.evaluate(() => { const e = document.querySelector('[data-ls^="mw_"]'); return e ? e.getAttribute('data-ls_timeout') : null; });
       info.lsPopup = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('mw_')).map(k => k + '=' + localStorage.getItem(k)));
@@ -88,6 +90,7 @@ fs.mkdirSync(out, { recursive: true });
       await ctx.close();
     }
   }
+  try { const first = Object.values(report).find(v => v.logo); if (first) { const res = await fetch(first.logo.src); fs.writeFileSync(`${out}/logo-src.bin`, Buffer.from(await res.arrayBuffer())); } } catch (e) {}
   fs.writeFileSync(`${out}/report.json`, JSON.stringify(report, null, 2));
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
