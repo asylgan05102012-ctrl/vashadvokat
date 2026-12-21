@@ -122,3 +122,31 @@ jobs:
           grep -v "^open" /tmp/script.lftp
           lftp -f /tmp/script.lftp
           echo "Готово."
+
+      # Битрикс отдаёт страницы из кэша (композитный режим), поэтому после выгрузки
+      # сбрасываем кэш, чтобы изменения сразу появились на сайте. Настройки композита
+      # (скрытые файлы в html_pages) не трогаем. Ошибка здесь не ломает выгрузку.
+      - name: Сбросить кэш Битрикса
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          TS=$(date +%s)
+          B="$REMOTE_DIR/bitrix"
+          lftp -c "
+            set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30;
+            open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
+            echo '--- bitrix/:'; cls -1 '$B/';
+            echo '--- html_pages/:'; cls -1a '$B/html_pages/';
+            glob -a rm -r -f '$B/html_pages/*';
+            mv '$B/cache' '$B/cache_old_$TS';
+            mv '$B/managed_cache' '$B/managed_cache_old_$TS';
+            mv '$B/stack_cache' '$B/stack_cache_old_$TS';
+            echo '--- кэш сброшен, удаляю старые копии';
+            glob -a rm -r -f '$B/cache_old_*';
+            glob -a rm -r -f '$B/managed_cache_old_*';
+            glob -a rm -r -f '$B/stack_cache_old_*';
+            echo '--- готово'
+          " || true

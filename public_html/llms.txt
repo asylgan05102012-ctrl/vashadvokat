@@ -45,3 +45,5 @@
 ## Optional
 
 - [Карта сайта](https://vash-advokat-moskva.ru/sitemap.xml)
+
+Последнее обновление: 2026-12-21
