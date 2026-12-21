@@ -63,7 +63,9 @@ class VaSeo
 		if ($method !== 'GET' && $method !== 'HEAD') {
 			return false;
 		}
-		if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || !empty($_REQUEST['bxajaxid']) || !empty($_REQUEST['ajax']) || !empty($_REQUEST['AJAX_CALL'])) {
+		// AJAX и фоновые запросы композитного режима Битрикса (bxrand, BX-ACTION-TYPE) не трогаем
+		if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || !empty($_REQUEST['bxajaxid']) || !empty($_REQUEST['ajax']) || !empty($_REQUEST['AJAX_CALL'])
+			|| isset($_GET['bxrand']) || !empty($_SERVER['HTTP_BX_ACTION_TYPE']) || !empty($_SERVER['HTTP_BX_CACHE_MODE']) || !empty($_SERVER['HTTP_BX_REF'])) {
 			return false;
 		}
 		return true;

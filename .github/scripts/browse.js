@@ -3,7 +3,7 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 
 const SITE = 'https://vash-advokat-moskva.ru';
-const pages = ['/', '/company/'];
+const pages = ['/', '/company/', '/', '/services/'];
 const views = {
   wide: { width: 1920, height: 1000, deviceScaleFactor: 1, isMobile: false },
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false },
@@ -36,7 +36,7 @@ fs.mkdirSync(out, { recursive: true });
       await new Promise((r) => setTimeout(r, 12000));
       await page.evaluate(() => window.scrollTo(0, 0));
       await new Promise((r) => setTimeout(r, 1500));
-      const tag = `${vname}${path === '/' ? '-home' : path.replace(/\//g, '-').replace(/-$/, '')}`;
+      const tag = `${vname}${path === '/' ? '-home' : path.replace(/\//g, '-').replace(/-$/, '')}` + (report[`${vname}${path === '/' ? '-home' : path.replace(/\//g, '-').replace(/-$/, '')}`] ? '-2' : '');
       await page.screenshot({ path: `${out}/${tag}.png` });
 
       const info = await page.evaluate(() => {
