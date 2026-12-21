@@ -123,30 +123,35 @@ jobs:
           lftp -f /tmp/script.lftp
           echo "Готово."
 
-      # Битрикс отдаёт страницы из кэша (композитный режим), поэтому после выгрузки
-      # сбрасываем кэш, чтобы изменения сразу появились на сайте. Настройки композита
-      # (скрытые файлы в html_pages) не трогаем. Ошибка здесь не ломает выгрузку.
-      - name: Сбросить кэш Битрикса
+      # Битрикс отдаёт страницы из композитного кэша (готовые HTML-страницы),
+      # поэтому после выгрузки удаляем только их, чтобы изменения сразу были видны.
+      # Служебный кэш (настройки, компоненты) не трогаем. Ошибка здесь не ломает выгрузку.
+      - name: Обновить кэш страниц
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 10
         env:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
           LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
         run: |
-          TS=$(date +%s)
           B="$REMOTE_DIR/bitrix"
           lftp -c "
             set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30;
             open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
-            echo '--- bitrix/:'; cls -1 '$B/';
-            echo '--- html_pages/:'; cls -1a '$B/html_pages/';
             glob -a rm -r -f '$B/html_pages/*';
-            mv '$B/cache' '$B/cache_old_$TS';
-            mv '$B/managed_cache' '$B/managed_cache_old_$TS';
-            mv '$B/stack_cache' '$B/stack_cache_old_$TS';
-            echo '--- кэш сброшен, удаляю старые копии';
-            glob -a rm -r -f '$B/cache_old_*';
-            glob -a rm -r -f '$B/managed_cache_old_*';
-            glob -a rm -r -f '$B/stack_cache_old_*';
-            echo '--- готово'
+            echo '--- кэш страниц обновлён'
           " || true
+
+      - name: Проверить сайт
+        continue-on-error: true
+        run: |
+          sleep 5
+          for u in / /services/ /company/staff/; do
+            curl -sL -A "Mozilla/5.0" "https://vash-advokat-moskva.ru$u" -o p.html -w "$u -> HTTP %{http_code}\n"
+            echo "  схема: $(grep -oE 'theme-(light|dark|default)' p.html | head -1)"
+            echo "  title: $(grep -oE '<title>[^<]*' p.html | head -1 | cut -c8-)"
+            echo "  canonical: $(grep -oE 'rel="canonical" href="[^"]+"' p.html | head -1)"
+            echo "  JSON-LD блоков: $(grep -c 'application/ld+json' p.html)"
+          done
+          curl -s -o /dev/null -w "410-проверка /info/more/1c/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/info/more/1c/
+          curl -s -o /dev/null -w "301-проверка /docs/ -> HTTP %{http_code}\n" https://vash-advokat-moskva.ru/docs/
+          curl -s https://vash-advokat-moskva.ru/sitemap.xml | grep -c '<loc>' | sed 's/^/sitemap.xml адресов: /'
