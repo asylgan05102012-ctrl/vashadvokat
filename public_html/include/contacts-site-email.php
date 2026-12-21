@@ -1,1 +1,1 @@
-<a class="dark_link" href="mailto:advokat15269@gmail.com">info@vash-advokat-moskva.ru</a>
+<a class="dark_link" href="mailto:info@vash-advokat-moskva.ru">info@vash-advokat-moskva.ru</a>

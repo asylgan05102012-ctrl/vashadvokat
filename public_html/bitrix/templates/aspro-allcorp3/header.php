@@ -11,7 +11,7 @@ $bIncludedModule = \Bitrix\Main\Loader::includeModule('aspro.allcorp3');
 		<title><?$APPLICATION->ShowTitle()?></title>
 		<?$APPLICATION->ShowMeta("viewport");?>
 		<?$APPLICATION->ShowMeta("HandheldFriendly");?>
-<?if($APPLICATION->GetCurPage() == "/"):?> <link rel="canonical" href="https://#REGIONALITY_DOMAIN#/" />    <?endif;?>
+
 		<?$APPLICATION->ShowMeta("apple-mobile-web-app-capable", "yes");?>
 		<?$APPLICATION->ShowMeta("apple-mobile-web-app-status-bar-style");?>
 		<?$APPLICATION->ShowMeta("SKYPE_TOOLBAR");?>
@@ -21,112 +21,7 @@ $bIncludedModule = \Bitrix\Main\Loader::includeModule('aspro.allcorp3');
 			CAllcorp3::Start(SITE_ID);?>
 
 
-<?php
-$currentDirectory = $APPLICATION->GetCurDir();
-
-if ($currentDirectory === '/company/'):
-?>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LegalService",
-      "@id": "https://vash-advokat-moskva.ru/#organization",
-      "name": "Ваш адвокат",
-      "url": "https://vash-advokat-moskva.ru/",
-      "description": "Юридические услуги и помощь адвоката в Москве.",
-      "telephone": "+7-495-801-62-31",
-      "email": "info@vash-advokat-moskva.ru",
-      "address": {
-        "@type": "PostalAddress",
-        "postalCode": "127473",
-        "addressCountry": "RU",
-        "addressRegion": "Москва",
-        "addressLocality": "Москва",
-        "streetAddress": "3-й Самотёчный переулок, дом 14, строение 4, офис 7"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Москва"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "https://schema.org/Monday",
-          "https://schema.org/Tuesday",
-          "https://schema.org/Wednesday",
-          "https://schema.org/Thursday",
-          "https://schema.org/Friday",
-          "https://schema.org/Saturday",
-          "https://schema.org/Sunday"
-        ],
-        "opens": "09:00",
-        "closes": "22:00"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+7-495-801-62-31",
-        "email": "info@vash-advokat-moskva.ru",
-        "contactType": "customer service",
-        "areaServed": "RU",
-        "availableLanguage": "ru"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://vash-advokat-moskva.ru/#website",
-      "url": "https://vash-advokat-moskva.ru/",
-      "name": "Ваш адвокат",
-      "inLanguage": "ru-RU",
-      "publisher": {
-        "@id": "https://vash-advokat-moskva.ru/#organization"
-      }
-    },
-    {
-      "@type": "AboutPage",
-      "@id": "https://vash-advokat-moskva.ru/company/index.php#webpage",
-      "url": "https://vash-advokat-moskva.ru/company/index.php",
-      "name": "О компании — Ваш адвокат",
-      "description": "Информация о юридической компании «Ваш адвокат» в Москве.",
-      "inLanguage": "ru-RU",
-      "isPartOf": {
-        "@id": "https://vash-advokat-moskva.ru/#website"
-      },
-      "about": {
-        "@id": "https://vash-advokat-moskva.ru/#organization"
-      },
-      "mainEntity": {
-        "@id": "https://vash-advokat-moskva.ru/#organization"
-      },
-      "breadcrumb": {
-        "@id": "https://vash-advokat-moskva.ru/company/index.php#breadcrumb"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://vash-advokat-moskva.ru/company/index.php#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Главная",
-          "item": "https://vash-advokat-moskva.ru/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "О компании",
-          "item": "https://vash-advokat-moskva.ru/company/index.php"
-        }
-      ]
-    }
-  ]
-}
-</script>
-<?php endif; ?>
-
-</head>
+<?/* Микроразметка Schema.org выводится SEO-модулем: bitrix/php_interface/seo/seo.php */?>
 
 
 	</head>

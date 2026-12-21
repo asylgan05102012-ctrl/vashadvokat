@@ -28,11 +28,11 @@ return array(
 		'city'        => 'Москва',
 		'region'      => 'Москва',
 		'country'     => 'RU',
-		'postal_code' => '',                   // при желании добавьте индекс
+		'postal_code' => '127473',
 		'lat'         => '',                   // координаты офиса (необязательно), например 55.7781
 		'lng'         => '',
-		'hours'       => array('Mo-Fr 09:00-18:00'),
-		'hours_spec'  => array(array('days' => array('Monday','Tuesday','Wednesday','Thursday','Friday'), 'opens' => '09:00', 'closes' => '18:00')),
+		'hours'       => array('Mo-Su 09:00-22:00'),
+		'hours_spec'  => array(array('days' => array('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'), 'opens' => '09:00', 'closes' => '22:00')),
 		'branches'    => array(
 			array('street' => 'Каланчёвская улица, 15А, оф. 634', 'city' => 'Москва'),
 		),

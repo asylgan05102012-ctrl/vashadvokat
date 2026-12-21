@@ -1,10 +1,9 @@
 # Автовыгрузка сайта на хостинг Timeweb.
-# Запускается при каждом push в ветку main, если изменились файлы в public_html/,
-# а также вручную (вкладка Actions → "Выгрузка на хостинг" → Run workflow).
+# При каждом push в main на сервер загружаются ТОЛЬКО изменённые файлы из public_html/
+# (по сравнению с последней выгрузкой), удалённые файлы удаляются с сервера.
+# Ручной запуск (Actions → "Выгрузка на хостинг" → Run workflow) с full=true загружает всё.
 #
-# Нужны секреты репозитория (Settings → Secrets and variables → Actions):
-#   FTP_USERNAME — (необязательно) логин, по умолчанию cb786896
-#   SSH_PASSWORD — пароль от аккаунта Timeweb (SSH/FTP)
+# Секрет репозитория: SSH_PASSWORD — пароль аккаунта Timeweb (SSH/FTP).
 
 name: Выгрузка на хостинг
 
@@ -14,6 +13,11 @@ on:
     paths:
       - "public_html/**"
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Загрузить все файлы (долго)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy
@@ -21,34 +25,100 @@ concurrency:
 
 env:
   FTP_HOST: vh474.timeweb.ru
-  # Папка сайта на сервере относительно корня FTP (домашней папки аккаунта).
-  REMOTE_DIR: vash-advokat-moskva.ru/public_html/
+  # Папка сайта на сервере относительно корня FTP.
+  REMOTE_DIR: /vash-advokat-moskva.ru/public_html
+  # Файл с номером последней выгруженной версии (вне public_html, в интернет не виден).
+  STATE_FILE: /vash-advokat-moskva.ru/.deploy-sha
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Получить код
         uses: actions/checkout@v4
-
-      - name: Выгрузить изменённые файлы по FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ env.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME || 'cb786896' }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          protocol: ftp
-          local-dir: ./public_html/
-          server-dir: ${{ env.REMOTE_DIR }}
-          # Файлы с паролями и настройками сервера не трогаем.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            wp-config.php
-            .env
-            .env.*
-            .htpasswd
-            **/dbconn.php
-            **/.settings*.php
-            **/cache/**
+          fetch-depth: 0
+
+      - name: Установить lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Подготовить список файлов
+        id: plan
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          FULL: ${{ inputs.full }}
+        run: |
+          set -e
+          BASE=""
+          if [ "$FULL" != "true" ]; then
+            # Последняя выгруженная версия, записанная на сервере
+            lftp -c "set ftp:ssl-allow no; set net:max-retries 2; set net:timeout 30;
+              open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
+              get -O /tmp '$STATE_FILE'" 2>/dev/null || true
+            if [ -s /tmp/.deploy-sha ]; then
+              BASE=$(tr -d ' \n\r' < /tmp/.deploy-sha)
+            fi
+            # Если записи нет — берём последнюю загрузку с хостинга (тогда сервер совпадал с репозиторием)
+            if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+              BASE=$(git log --grep='Загрузка сайта с хостинга' -1 --format=%H || true)
+            fi
+          fi
+          if [ -z "$BASE" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "Будет загружен весь сайт."
+            exit 0
+          fi
+          echo "Сравниваю с версией $BASE"
+          git diff --name-only --no-renames --diff-filter=ACMRT "$BASE" HEAD -- public_html > /tmp/upload.txt || true
+          git diff --name-only --no-renames --diff-filter=D "$BASE" HEAD -- public_html > /tmp/delete.txt || true
+          # Никогда не трогаем файлы с паролями
+          for f in /tmp/upload.txt /tmp/delete.txt; do
+            grep -vE '(^|/)(dbconn\.php|\.settings[^/]*\.php|\.htpasswd|\.env[^/]*|wp-config\.php)$' "$f" > "$f.ok" || true
+            mv "$f.ok" "$f"
+          done
+          echo "mode=diff" >> "$GITHUB_OUTPUT"
+          echo "К загрузке: $(wc -l < /tmp/upload.txt), к удалению: $(wc -l < /tmp/delete.txt)"
+          cat /tmp/upload.txt /tmp/delete.txt
+
+      - name: Выгрузить изменения
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          set -e
+          {
+            echo "set ftp:ssl-allow no"
+            echo "set net:max-retries 5"
+            echo "set net:timeout 30"
+            echo "set net:reconnect-interval-base 5"
+            echo "set cmd:fail-exit yes"
+            echo "open --env-password -u \"$FTP_USERNAME\" \"ftp://$FTP_HOST\""
+          } > /tmp/script.lftp
+
+          if [ "$MODE" = "full" ]; then
+            echo "mirror -R --parallel=8 --verbose -X .git* -X dbconn.php -X '.settings*.php' -X .htpasswd -X .env ./public_html/ \"$REMOTE_DIR/\"" >> /tmp/script.lftp
+          else
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              rel="${f#public_html/}"
+              dir=$(dirname "$rel")
+              [ "$dir" = "." ] && dir=""
+              echo "mkdir -p -f \"$REMOTE_DIR/$dir\""
+              echo "put -O \"$REMOTE_DIR/$dir\" \"$f\""
+            done < /tmp/upload.txt >> /tmp/script.lftp
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              rel="${f#public_html/}"
+              echo "rm -f \"$REMOTE_DIR/$rel\""
+            done < /tmp/delete.txt >> /tmp/script.lftp
+          fi
+
+          git rev-parse HEAD > /tmp/.deploy-sha
+          echo "put -O \"$(dirname "$STATE_FILE")\" /tmp/.deploy-sha" >> /tmp/script.lftp
+
+          grep -v "^open" /tmp/script.lftp
+          lftp -f /tmp/script.lftp
+          echo "Готово."
