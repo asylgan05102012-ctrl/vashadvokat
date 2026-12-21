@@ -20,3 +20,12 @@
 | `SSH_PASSWORD` | пароль аккаунта Timeweb (SSH/FTP) |
 
 Если папка сайта на сервере называется не `vash-advokat-moskva.ru/public_html`, поменяйте `REMOTE_DIR` в обоих файлах в `.github/workflows/`.
+
+## SEO
+
+Все SEO-настройки собраны в `public_html/bitrix/php_interface/seo/config.php`:
+данные организации для микроразметки, метатеги ключевых страниц, редиректы, демо-страницы (410) и закрытые от индексации разделы.
+
+- `bitrix/php_interface/seo/seo.php` — модуль: title/description с гео, canonical, Open Graph, JSON-LD (LegalService, Attorney, Service, Article, FAQPage, BreadcrumbList), lazy-загрузка картинок.
+- `seo-sitemap.php` — автоматическая карта сайта, доступна по `/sitemap.xml`.
+- `robots.txt`, `llms.txt` — правила для поисковиков и ИИ-ассистентов.
