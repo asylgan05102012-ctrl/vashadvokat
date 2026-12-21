@@ -144,7 +144,7 @@ jobs:
       - name: Проверить сайт
         continue-on-error: true
         run: |
-          sleep 5
+          sleep 5; curl -s -o /dev/null https://vash-advokat-moskva.ru/; sleep 3
           for u in / /services/ /company/staff/; do
             curl -sL -A "Mozilla/5.0" "https://vash-advokat-moskva.ru$u" -o p.html -w "$u -> HTTP %{http_code}\n"
             echo "  схема: $(grep -oE 'theme-(light|dark|default)' p.html | head -1)"
