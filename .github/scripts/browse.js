@@ -23,7 +23,9 @@ fs.mkdirSync(out, { recursive: true });
       if (vp.isMobile) {
         await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
       }
-      const scripts = [];
+      const scripts = []; const errors = [];
+      page.on('pageerror', (e) => errors.push('pageerror: ' + e.message.slice(0, 200)));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
       page.on('request', (r) => { if (r.resourceType() === 'script') scripts.push(r.url()); });
       const t0 = Date.now();
       await page.goto(SITE + path, { waitUntil: 'networkidle2', timeout: 90000 });
@@ -68,7 +70,10 @@ fs.mkdirSync(out, { recursive: true });
         res.cookieStorage = { cookies: document.cookie, ls: Object.keys(localStorage) };
         return res;
       });
-      info.loadMs = loadMs;
+      info.loadMs = loadMs; info.errors = errors;
+      info.zenVisible = await page.evaluate(() => { const a = document.querySelector('header a[href*="dzen"]'); if (!a) return null; const r = a.getBoundingClientRect(); return r.width > 0 && getComputedStyle(a).visibility !== 'hidden'; });
+      info.popupTimeout = await page.evaluate(() => { const e = document.querySelector('[data-ls^="mw_"]'); return e ? e.getAttribute('data-ls_timeout') : null; });
+      info.lsPopup = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('mw_')).map(k => k + '=' + localStorage.getItem(k)));
       info.scripts = scripts.filter((u) => !u.includes('vash-advokat-moskva.ru')).slice(0, 40);
       report[tag] = info;
       if (path === '/') {

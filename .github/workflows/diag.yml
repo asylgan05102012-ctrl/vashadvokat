@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/diag.yml"
       - ".github/scripts/browse.js"
+      - "public_html/bitrix/php_interface/seo/seo.php"
 
 permissions:
   contents: write
@@ -22,6 +23,7 @@ jobs:
           node-version: 20
       - name: Браузер
         run: |
+          sleep 240
           npm i --no-save --silent puppeteer@23 lighthouse@12 >/dev/null 2>&1
           node .github/scripts/browse.js
       - name: Lighthouse

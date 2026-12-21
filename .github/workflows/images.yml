@@ -1,0 +1,94 @@
+# Сжатие тяжёлых картинок в /upload (PNG/JPG > 300 КБ) без видимой потери качества.
+# Оригиналы сохраняются в /vash-advokat-moskva.ru/_img_backup/ (вне сайта).
+# Запуск: при изменении этого файла или вручную (Actions → «Сжатие картинок»).
+name: Сжатие картинок
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/images.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  FTP_HOST: vh474.timeweb.ru
+  UPLOAD: /vash-advokat-moskva.ru/public_html/upload
+  BACKUP: /vash-advokat-moskva.ru/_img_backup/upload
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Инструменты
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp pngquant jpegoptim optipng
+
+      - name: Найти тяжёлые картинки
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          lftp -c "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30;
+            open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
+            find -l '$UPLOAD/'" > list.txt || true
+          echo "Всего строк: $(wc -l < list.txt)"
+          # формат: права ссылки владелец группа размер дата... путь
+          head -3 list.txt
+          python3 -c "
+          import re
+          out=[]
+          for l in open('list.txt'):
+              l=l.strip(); m=re.search(r'\s(\d+)\s+\S+\s+\d+\s+[\d:]+\s+(/\S+)$', l) or re.search(r'\s(\d+)\s+\d{4}-\d\d-\d\d\s+[\d:]+\s+(/\S+)$', l)
+              if not m: continue
+              size,path=int(m.group(1)),m.group(2)
+              if size>300000 and re.search(r'\.(png|jpe?g)$',path,re.I) and 'resize_cache' not in path: out.append((size,path))
+          out.sort(reverse=True)
+          open('big.txt','w').write(''.join(f'{a} {b}\n' for a,b in out))
+          " 
+          echo "Тяжёлых картинок: $(wc -l < big.txt)"; head -40 big.txt
+
+      - name: Сжать и загрузить
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME || 'cb786896' }}
+          LFTP_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          mkdir -p work
+          : > put.lftp
+          total_before=0; total_after=0
+          while read size path; do
+            [ -z "$path" ] && continue
+            rel="${path#$UPLOAD/}"
+            f="work/$rel"; mkdir -p "$(dirname "$f")"
+            lftp -c "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30;
+              open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST'; get '$path' -o '$f'" || continue
+            cp "$f" "$f.orig"
+            case "${f,,}" in
+              *.png) pngquant --quality=85-100 --speed 1 --skip-if-larger --strip --force --output "$f" "$f" 2>/dev/null || true
+                     optipng -quiet -o2 "$f" || true ;;
+              *.jpg|*.jpeg) jpegoptim --quiet --strip-all --all-progressive --max=88 "$f" || true ;;
+            esac
+            b=$(stat -c%s "$f.orig"); a=$(stat -c%s "$f")
+            if [ "$a" -lt $((b * 95 / 100)) ]; then
+              echo "$rel: $((b/1024)) КБ -> $((a/1024)) КБ"
+              total_before=$((total_before+b)); total_after=$((total_after+a))
+              d=$(dirname "$rel")
+              echo "mkdir -p -f \"$BACKUP/$d\"" >> put.lftp
+              echo "put -O \"$BACKUP/$d\" \"$f.orig\" -o \"$(basename "$rel")\"" >> put.lftp
+              echo "put -O \"$UPLOAD/$d\" \"$f\"" >> put.lftp
+            else
+              echo "$rel: без изменений"
+            fi
+          done < big.txt
+          echo "ИТОГО: $((total_before/1024)) КБ -> $((total_after/1024)) КБ"
+          if [ -s put.lftp ]; then
+            { echo "set ftp:ssl-allow no"; echo "set net:max-retries 5"; echo "set net:timeout 30";
+              echo "open --env-password -u \"$FTP_USERNAME\" \"ftp://$FTP_HOST\""; cat put.lftp; } > run.lftp
+            lftp -f run.lftp
+          fi
+          # сбросить кэш готовых страниц
+          lftp -c "set ftp:ssl-allow no; open --env-password -u '$FTP_USERNAME' 'ftp://$FTP_HOST';
+            glob -a rm -r -f '/vash-advokat-moskva.ru/public_html/bitrix/html_pages/*'" || true

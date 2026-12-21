@@ -170,6 +170,14 @@ class VaSeo
 			if (self::isGone($path)) {
 				self::gone();
 			}
+
+			// Скорость: все скрипты в конец страницы, чтобы не задерживать показ
+			if (class_exists('\\Bitrix\\Main\\Page\\Asset')) {
+				$asset = \Bitrix\Main\Page\Asset::getInstance();
+				if (method_exists($asset, 'setJsToBody')) {
+					$asset->setJsToBody(true);
+				}
+			}
 		} catch (\Throwable $e) {
 			// не мешаем работе сайта
 		}
@@ -385,6 +393,8 @@ class VaSeo
 			$head .= '<meta name="twitter:card" content="summary_large_image">' . "\n";
 			$head .= '<meta name="twitter:title" content="' . self::e($p['title']) . '">' . "\n";
 			$head .= '<meta name="twitter:description" content="' . self::e($p['desc']) . '">' . "\n";
+			$head .= '<link rel="preconnect" href="https://mc.yandex.ru" crossorigin>' . "\n";
+			$head .= '<link rel="dns-prefetch" href="https://mc.yandex.ru">' . "\n";
 			$head .= '<meta name="geo.region" content="RU-MOW">' . "\n";
 			$head .= '<meta name="geo.placename" content="Москва">' . "\n";
 
@@ -409,6 +419,12 @@ class VaSeo
 				}
 			}
 
+			// --- правки интерфейса (соцсети в шапке, cookie-плашка)
+			$pos = strripos($content, '</body>');
+			if ($pos !== false) {
+				$content = substr_replace($content, self::frontFixes(), $pos, 0);
+			}
+
 			// --- lazy-загрузка картинок (первые 3 — без lazy, чтобы не тормозить первый экран)
 			$n = 0;
 			$content = preg_replace_callback('~<img\b[^>]*>~i', function ($m) use (&$n) {
@@ -426,6 +442,60 @@ class VaSeo
 			$content = preg_replace('~<iframe\b(?![^>]*\bloading=)~i', '<iframe loading="lazy"', $content);
 		} catch (\Throwable $e) {
 		}
+	}
+
+	/**
+	 * Небольшие правки интерфейса на JS:
+	 *  - все соцсети в шапке в один ряд (Дзен больше не прячется в «...»);
+	 *  - всплывающая плашка cookie показывается повторно не чаще раза в 30 дней.
+	 */
+	protected static function frontFixes()
+	{
+		return <<<'JS'
+<script data-skip-moving="true">
+(function () {
+	var REPEAT = 2592000; // 30 дней, в секундах
+	var queued = false;
+	function fix() {
+		queued = false;
+		var socials = document.querySelectorAll('.social');
+		for (var i = 0; i < socials.length; i++) {
+			var s = socials[i], items = null, more = null, dots = null;
+			for (var j = 0; j < s.children.length; j++) {
+				var c = s.children[j];
+				if (c.classList.contains('social__items')) items = c;
+				else if (c.classList.contains('social__more')) more = c;
+				else if (c.classList.contains('social__more-dots')) dots = c;
+			}
+			if (!items || !more || !more.children.length) continue;
+			var sample = items.querySelector('a.social__link');
+			while (more.firstElementChild) {
+				var li = more.firstElementChild, a = li.querySelector('a.social__link');
+				if (a && sample) a.className = sample.className;
+				items.appendChild(li);
+			}
+			more.style.display = 'none';
+			if (dots) dots.style.display = 'none';
+		}
+		var pops = document.querySelectorAll('[data-ls^="mw_"][data-ls_timeout]');
+		for (var k = 0; k < pops.length; k++) {
+			if (pops[k].getAttribute('data-ls_timeout') !== String(REPEAT)) {
+				pops[k].setAttribute('data-ls_timeout', REPEAT);
+				if (window.jQuery) window.jQuery(pops[k]).data('ls_timeout', REPEAT);
+			}
+		}
+	}
+	function queue() {
+		if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(fix); }
+	}
+	fix();
+	document.addEventListener('DOMContentLoaded', fix);
+	if (window.MutationObserver) {
+		new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+	}
+})();
+</script>
+JS;
 	}
 
 	protected static function isArticlePage($path)
