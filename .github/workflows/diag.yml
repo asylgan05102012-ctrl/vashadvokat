@@ -14,27 +14,21 @@ jobs:
     steps:
       - name: Архивные копии
         run: |
-          curl -s "https://web.archive.org/cdx/search/cdx?url=vash-advokat-moskva.ru*&matchType=prefix&from=2025&output=json&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=mimetype:text/html&collapse=digest&limit=500" -o cdx.json || true
-          python3 - <<'EOF'
-          import json
-          try:
-              rows=json.load(open('cdx.json'))[1:]
-          except Exception as e:
-              rows=[]; print('cdx error',e)
-          html=[r for r in rows if 'html' in r[3]]
-          print('всего снимков:',len(rows),'html:',len(html))
-          html.sort()
-          for r in html[-25:]: print(r)
-          open('snaps.txt','w').write('\n'.join(r[0]+' '+r[1] for r in html))
-          EOF
-          sort snaps.txt | tail -n 12 | while read ts url; do
+          : > snaps.txt
+          for u in "vash-advokat-moskva.ru/" "vash-advokat-moskva.ru/services/" "vash-advokat-moskva.ru/contacts/" "vash-advokat-moskva.ru/company/"; do
+            curl -s "https://web.archive.org/cdx/search/cdx?url=$u&from=2024&filter=statuscode:200" | tee -a cdx.txt | tail -5
+          done
+          awk '{print $2, $3}' cdx.txt | sort | tail -n 10 > snaps.txt
+          echo "--- снимки:"; cat snaps.txt
+          while read ts url; do
+            [ -z "$ts" ] && continue
             echo "================ $ts $url"
             curl -sL "https://web.archive.org/web/${ts}id_/${url}" -o s.html
             echo "размер: $(wc -c < s.html)"
             grep -oE '<body[^>]*>' s.html | grep -oE 'theme-[a-z]+|header_fill_[a-z]+|fill_bg_[a-z]*' | tr '\n' ' '; echo
             grep -oE -- '--theme-(base|more)-color[a-z-]*:[^;]{0,30}' s.html | sort -u | tr '\n' ' '; echo
             grep -oE 'themes/[a-z0-9_]+/colors[^"]*' s.html | sort -u
-          done
+          done < snaps.txt
 
       - name: Текущие настройки цвета на сайте
         run: |
