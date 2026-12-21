@@ -546,9 +546,9 @@ JS;
 			}
 			var w = img.offsetWidth, ht = img.offsetHeight;
 			if (!w || !ht) { h.style.display = 'none'; continue; }
-			// Вершина буквы «А» в логотипе: 71% ширины, 2% высоты картинки.
+			// Вершина буквы «А» в логотипе: 71% ширины, 2% высоты картинки; шапку надеваем глубже (17%).
 			// Центр белого отворота шапки (47% / 80% её размеров) ставим чуть ниже вершины.
-			var apexX = w * 0.71, apexY = ht * 0.07;
+			var apexX = w * 0.71, apexY = ht * 0.17;
 			var hw = w * 0.27;
 			var room = img.getBoundingClientRect().top + apexY - 1; // место над вершиной до края экрана
 			if (room > 0 && hw * 56 / 64 * 0.8 > room) hw = Math.max(w * 0.18, room / 0.8 * 64 / 56);
