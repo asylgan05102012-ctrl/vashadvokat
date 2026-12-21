@@ -499,12 +499,12 @@ class VaSeo
 JS;
 	}
 
-	/** Новогоднее оформление: шапка Деда Мороза на логотипе и снег. С 1 декабря по 15 января. */
+	/** Новогоднее оформление: шапка Деда Мороза на логотипе и снег. С 1 декабря по 7 января (8 января выключается). */
 	protected static function isNewYearSeason()
 	{
 		$m = (int)date('n');
 		$d = (int)date('j');
-		return $m === 12 || ($m === 1 && $d <= 15);
+		return $m === 12 || ($m === 1 && $d < 8);
 	}
 
 	protected static function newYear()
@@ -516,10 +516,13 @@ JS;
 <script data-skip-moving="true">
 (function () {
 	var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
-	if (!(m === 12 || (m === 1 && d <= 15))) return;
+	if (!(m === 12 || (m === 1 && d < 8))) return;
 	var HAT = 'data:image/svg+xml;base64,__HAT__';
 	var st = document.createElement('style');
-	st.textContent = '.va-hat{position:absolute;pointer-events:none;z-index:5;background:url("' + HAT + '") no-repeat center/contain;transform:rotate(24deg);transform-origin:50% 85%}'
+	st.textContent = '.va-hat{position:absolute;pointer-events:none;z-index:5;background:url("' + HAT + '") no-repeat center/contain;transform:rotate(12deg);transform-origin:47% 80%;will-change:transform}'
+		+ '.logo a:hover .va-hat{animation:vaHat .9s ease-in-out}'
+		+ '@keyframes vaHat{0%{transform:rotate(12deg)}25%{transform:translateY(-3px) rotate(2deg)}50%{transform:translateY(-1px) rotate(20deg)}75%{transform:rotate(8deg)}100%{transform:rotate(12deg)}}'
+		+ '@media (prefers-reduced-motion:reduce){.logo a:hover .va-hat{animation:none}}'
 		+ '#va-snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2500}';
 	(document.head || document.documentElement).appendChild(st);
 
@@ -543,12 +546,18 @@ JS;
 			}
 			var w = img.offsetWidth, ht = img.offsetHeight;
 			if (!w || !ht) { h.style.display = 'none'; continue; }
-			var hw = Math.round(w * 0.26);
+			// Вершина буквы «А» в логотипе: 71% ширины, 2% высоты картинки.
+			// Центр белого отворота шапки (47% / 80% её размеров) ставим чуть ниже вершины.
+			var apexX = w * 0.71, apexY = ht * 0.07;
+			var hw = w * 0.27;
+			var room = img.getBoundingClientRect().top + apexY - 1; // место над вершиной до края экрана
+			if (room > 0 && hw * 56 / 64 * 0.8 > room) hw = Math.max(w * 0.18, room / 0.8 * 64 / 56);
+			var hh = hw * 56 / 64;
 			h.style.display = '';
-			h.style.width = hw + 'px';
-			h.style.height = Math.round(hw * 56 / 64) + 'px';
-			h.style.left = Math.round(img.offsetLeft + w * 0.095) + 'px';
-			h.style.top = Math.round(img.offsetTop - ht * 0.16) + 'px';
+			h.style.width = Math.round(hw) + 'px';
+			h.style.height = Math.round(hh) + 'px';
+			h.style.left = Math.round(img.offsetLeft + apexX - hw * 0.47) + 'px';
+			h.style.top = Math.round(img.offsetTop + apexY - hh * 0.8) + 'px';
 		}
 	}
 	function queue() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(hats); } }
