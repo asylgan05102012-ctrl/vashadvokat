@@ -1,0 +1,1508 @@
+{
+  "wide-home": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": true,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load",
+          "DIV.header-cabinet",
+          "DIV.line-block__item hide-name-1600 ",
+          "DIV.line-block line-block--24",
+          "DIV.header__top-item "
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": false,
+        "chain": [
+          "SPAN.font_15 [HIDDEN:inline]",
+          "A.dark_link [HIDDEN:block]",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par [HIDDEN:block]",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa [HIDDEN:block]",
+          "UL.mobilemenu__menu-list [HIDDEN:block]",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet [HIDDEN:block]"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item  ",
+          "UL.social__items  ",
+          "DIV.social social--picture-svg ",
+          "DIV.header__top-item ",
+          "DIV.header__top-inner",
+          "DIV.maxwidth-theme",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items social__items--size-large social__items--type-icon [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV. [HIDDEN]",
+          "DIV.mobilemenu__item [HIDDEN]",
+          "DIV.mobilemenu__inner [HIDDEN]",
+          "DIV.mobilemenu mobilemenu_1 [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [
+      {
+        "pos": "relative",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"form marketing-popup popup-text-info .default scrollbar\" data-classes=\"TEXT BOTTOM_CENTER maxwidth-theme-popup\">\n\t\t\t\t\t<div class=\"popup-text-info__wrapper\">\n\t\t\n\t\t\n\t\t<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\n\t\t\t\t<div class=\"popup-text-info__btn\">\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"btn btn-default\">\n\t\t\t\t\t\t\tПринять все\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"btn btn-transparent-border\">\n\t\t\t\t\t\t\tОтказаться\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "form marketing-popup popup-text-info .default scrollbar"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"popup-text-info__wrapper\">\n\t\t\n\t\t\n\t\t<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "popup-text-info__wrapper"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "popup-text-info__text font_sm"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>",
+        "id": "",
+        "cls": "ns-cookiesaccept-text"
+      }
+    ],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": "site_s1 header_padding-146 header_opacity side_left hide_menu_page front_page region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark jqm-initied swipeignore",
+    "cookieStorage": {
+      "cookies": "BITRIX_SM_GUEST_ID=77717; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A09%3A32; prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A6%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_uid=1797844175250943254; _ym_d=1797844175; _ym_isad=2; _ym_visorc=b",
+      "ls": [
+        "_ym_synced",
+        "_ym_retryReqs",
+        "mw_690",
+        "_ym108449300:0_reqNum",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 3327,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 242,
+      "y": 71,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 292.3630065917969,
+        "y": 61.11959457397461,
+        "w": 26.863525390625,
+        "h": 25.323070526123047
+      }
+    },
+    "zenVisible": true,
+    "popupTimeout": "2592000",
+    "lsPopup": [
+      "mw_690={\"VALUE\":\"Y\",\"TIMESTAMP\":1800436176276}"
+    ],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  },
+  "wide-company": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": true,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load",
+          "DIV.header-cabinet",
+          "DIV.line-block__item hide-name-1600 ",
+          "DIV.line-block line-block--24",
+          "DIV.header__top-item "
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": false,
+        "chain": [
+          "SPAN.font_15 [HIDDEN:inline]",
+          "A.dark_link [HIDDEN:block]",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par [HIDDEN:block]",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa [HIDDEN:block]",
+          "UL.mobilemenu__menu-list [HIDDEN:block]",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet [HIDDEN:block]"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item  ",
+          "UL.social__items  ",
+          "DIV.social social--picture-svg ",
+          "DIV.header__top-item ",
+          "DIV.header__top-inner",
+          "DIV.maxwidth-theme",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items social__items--size-large social__items--type-icon [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV. [HIDDEN]",
+          "DIV.mobilemenu__item [HIDDEN]",
+          "DIV.mobilemenu__inner [HIDDEN]",
+          "DIV.mobilemenu mobilemenu_1 [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [
+      {
+        "pos": "relative",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"form marketing-popup popup-text-info .default scrollbar\" data-classes=\"TEXT BOTTOM_CENTER maxwidth-theme-popup\">\n\t\t\t\t\t<div class=\"popup-text-info__wrapper\">\n\t\t\n\t\t\n\t\t<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t\n\t\t\t\t<div class=\"popup-text-info__btn\">\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"btn btn-default\">\n\t\t\t\t\t\t\tПринять все\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"btn btn-transparent-border\">\n\t\t\t\t\t\t\tОтказаться\t\t\t\t\t\t</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "form marketing-popup popup-text-info .default scrollbar"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"popup-text-info__wrapper\">\n\t\t\n\t\t\n\t\t<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "popup-text-info__wrapper"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"popup-text-info__text font_sm\">\n\t\t\t\t\t\t<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>\n <br>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>",
+        "id": "",
+        "cls": "popup-text-info__text font_sm"
+      },
+      {
+        "pos": "static",
+        "vis": true,
+        "tag": "DIV",
+        "html": "<div class=\"ns-cookiesaccept-text\">\n\t Мы используем файлы cookies, сервисы сбора технических данных посетителей, <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">сервис Яндекс Метрика</a> для улучшения работы сайта. Оставаясь на сайте, Вы автоматически соглашаетесь с использованием данных технологий, а так же с <a href=\"/include/licenses_detail.php\" target=\"_blank\">политикой обработки персональных данных</a> и <a href=\"/include/politika-konfidentsialnosti.php\" target=\"_blank\">политикой конфиденциальности. </a> <br>\n <br>\n <a href=\"https://yandex.ru/legal/confidential/ru/\" target=\"_blank\">Ознакомиться с политикой конфиденциальности сервисов Яндекс</a>\n</div>",
+        "id": "",
+        "cls": "ns-cookiesaccept-text"
+      }
+    ],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": "site_s1 header_padding-146 side_left region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark jqm-initied swipeignore",
+    "cookieStorage": {
+      "cookies": "prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_SM_GUEST_ID=77717; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A09%3A56; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A6%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_uid=1797844198896766312; _ym_d=1797844198; _ym_isad=2; _ym_visorc=b",
+      "ls": [
+        "_ym_synced",
+        "_ym_retryReqs",
+        "mw_690",
+        "_ym108449300:0_reqNum",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 2662,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 242,
+      "y": 71,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 292.3630065917969,
+        "y": 61.11959457397461,
+        "w": 26.863525390625,
+        "h": 25.323070526123047
+      }
+    },
+    "zenVisible": true,
+    "popupTimeout": "2592000",
+    "lsPopup": [
+      "mw_690={\"VALUE\":\"Y\",\"TIMESTAMP\":1800436199871}"
+    ],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  },
+  "desktop-home": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": false,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te [HIDDEN:none]",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load",
+          "DIV.header-cabinet",
+          "DIV.line-block__item hide-name-1600 ",
+          "DIV.line-block line-block--24",
+          "DIV.header__top-item "
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": false,
+        "chain": [
+          "SPAN.font_15 [HIDDEN:inline]",
+          "A.dark_link [HIDDEN:block]",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par [HIDDEN:block]",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa [HIDDEN:block]",
+          "UL.mobilemenu__menu-list [HIDDEN:block]",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet [HIDDEN:block]"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item  ",
+          "UL.social__items  ",
+          "DIV.social social--picture-svg ",
+          "DIV.header__top-item ",
+          "DIV.header__top-inner",
+          "DIV.maxwidth-theme",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items social__items--size-large social__items--type-icon [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV. [HIDDEN]",
+          "DIV.mobilemenu__item [HIDDEN]",
+          "DIV.mobilemenu__inner [HIDDEN]",
+          "DIV.mobilemenu mobilemenu_1 [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": " site_s1   header_padding-146 header_opacity side_left hide_menu_page front_page region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark",
+    "cookieStorage": {
+      "cookies": "prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_SM_GUEST_ID=77717; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A10%3A29; _ym_uid=1797844230110469414; _ym_d=1797844230; _ym_isad=2; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A6%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_visorc=b",
+      "ls": [
+        "_ym_synced",
+        "_ym_retryReqs",
+        "_ym108449300:0_reqNum",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 15255,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 64,
+      "y": 71,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 114.36299133300781,
+        "y": 61.11959457397461,
+        "w": 26.863540649414062,
+        "h": 25.323070526123047
+      }
+    },
+    "zenVisible": true,
+    "popupTimeout": "2592000",
+    "lsPopup": [],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  },
+  "desktop-company": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": false,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te [HIDDEN:none]",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load",
+          "DIV.header-cabinet",
+          "DIV.line-block__item hide-name-1600 ",
+          "DIV.line-block line-block--24",
+          "DIV.header__top-item "
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": false,
+        "chain": [
+          "SPAN.font_15 [HIDDEN:inline]",
+          "A.dark_link [HIDDEN:block]",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par [HIDDEN:block]",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa [HIDDEN:block]",
+          "UL.mobilemenu__menu-list [HIDDEN:block]",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet [HIDDEN:block]"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item  ",
+          "UL.social__items  ",
+          "DIV.social social--picture-svg ",
+          "DIV.header__top-item ",
+          "DIV.header__top-inner",
+          "DIV.maxwidth-theme",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items social__items--size-large social__items--type-icon [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV. [HIDDEN]",
+          "DIV.mobilemenu__item [HIDDEN]",
+          "DIV.mobilemenu__inner [HIDDEN]",
+          "DIV.mobilemenu mobilemenu_1 [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": true,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": " site_s1   header_padding-146 side_left region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark",
+    "cookieStorage": {
+      "cookies": "prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_SM_GUEST_ID=77717; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A10%3A54; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A6%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_uid=179784425657167150; _ym_d=1797844256; _ym_isad=2; _ym_visorc=b",
+      "ls": [
+        "_ym_synced",
+        "_ym_retryReqs",
+        "_ym108449300:0_reqNum",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 2472,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 64,
+      "y": 71,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 114.36299133300781,
+        "y": 61.11959457397461,
+        "w": 26.863540649414062,
+        "h": 25.323070526123047
+      }
+    },
+    "zenVisible": true,
+    "popupTimeout": "2592000",
+    "lsPopup": [],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  },
+  "mobile-home": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": false,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te [HIDDEN:none]",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load [HIDDEN:flex]",
+          "DIV.header-cabinet [HIDDEN:block]",
+          "DIV.line-block__item hide-name-1600  [HIDDEN:block]",
+          "DIV.line-block line-block--24 [HIDDEN:flex]",
+          "DIV.header__top-item  [HIDDEN:block]"
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": true,
+        "chain": [
+          "SPAN.font_15",
+          "A.dark_link",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa",
+          "UL.mobilemenu__menu-list",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.header__top-item  [HIDDEN]",
+          "DIV.header__top-inner [HIDDEN]",
+          "DIV.maxwidth-theme [HIDDEN]",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.",
+          "DIV.mobilemenu__item",
+          "DIV.mobilemenu__inner",
+          "DIV.mobilemenu mobilemenu_1"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": " site_s1   header_padding-146 header_opacity side_left hide_menu_page front_page region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark",
+    "cookieStorage": {
+      "cookies": "prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_SM_GUEST_ID=77718; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A11%3A17; _ym_uid=1797844279357062397; _ym_d=1797844279; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A7%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_isad=2; _ym_visorc=b",
+      "ls": [
+        "_ym_retryReqs",
+        "_ym108449300:0_reqNum",
+        "_ym_jn",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 3114,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 59,
+      "y": 6,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 111.48824310302734,
+        "y": -0.5594587326049805,
+        "w": 22.119300842285156,
+        "h": 20.57883071899414
+      }
+    },
+    "zenVisible": false,
+    "popupTimeout": "2592000",
+    "lsPopup": [],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  },
+  "mobile-company": {
+    "login": [
+      {
+        "text": "Войти",
+        "visible": false,
+        "chain": [
+          "SPAN.header-cabinet__name header__icon-name menu-light-text dark_link banner-light-te [HIDDEN:none]",
+          "A.header-cabinet__link fill-theme-hover light-opacity-hover dark_link animate-load [HIDDEN:flex]",
+          "DIV.header-cabinet [HIDDEN:block]",
+          "DIV.line-block__item hide-name-1600  [HIDDEN:block]",
+          "DIV.line-block line-block--24 [HIDDEN:flex]",
+          "DIV.header__top-item  [HIDDEN:block]"
+        ],
+        "html": "<span class=\"header-cabinet__name header__icon-name menu-light-text dark_link banner-light-text\">Войти</span>"
+      },
+      {
+        "text": "Кабинет",
+        "visible": true,
+        "chain": [
+          "SPAN.font_15",
+          "A.dark_link",
+          "DIV.link-wrapper bg-opacity-theme-parent-hover fill-theme-parent-all color-theme-par",
+          "LI.mobilemenu__menu-item mobilemenu__menu-item--with-icon mobilemenu__menu-item--pa",
+          "UL.mobilemenu__menu-list",
+          "DIV.mobilemenu__menu mobilemenu__menu--cabinet"
+        ],
+        "html": "<span class=\"font_15\">Кабинет</span>"
+      }
+    ],
+    "zen": [
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.line-block__item  [HIDDEN]",
+          "DIV.line-block line-block--48 [HIDDEN]",
+          "DIV.mega-fixed-menu__row  [HIDDEN]",
+          "DIV.mega-fixed-menu header--color_dark mega-fixed-menu--dark [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 "
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item   [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social social--picture-svg  [HIDDEN]",
+          "DIV.header__top-item  [HIDDEN]",
+          "DIV.header__top-inner [HIDDEN]",
+          "DIV.maxwidth-theme [HIDDEN]",
+          "DIV.header__top-part  header__top-part--height_46 header__top-part--can-transparent [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<i class=\"svg inline  svg-inline-zen\" aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13 7.21301L12 7C10.9391 7 9.92178 6.57858 9.17163 5.82843C8.42148 5.07828 8 4.06087 8 3L7.79004 2L7.59998 0H7.40002L7.20996 2L7 3C7 4.06087 6.57851 5.07828 5.82837 5.82843C5.07822 6.57858 4."
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big [HIDDEN]"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.mobilephones__menu-dropdown dropdown dropdown--relative scrollbar mobile-scroll [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner phones__inner--with_dropdown  fill-theme-parent"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.",
+          "DIV.mobilemenu__item",
+          "DIV.mobilemenu__inner",
+          "DIV.mobilemenu mobilemenu_1"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": false,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill [HIDDEN]",
+          "LI.social__item social__item--image zen  [HIDDEN]",
+          "UL.social__items   [HIDDEN]",
+          "DIV.social  social--picture-image [HIDDEN]",
+          "DIV.phones__dropdown-item social-item [HIDDEN]",
+          "DIV.dropdown dropdown--relative [HIDDEN]",
+          "DIV.phones__dropdown [HIDDEN]",
+          "DIV.phones__inner fill-theme-parent phones__inner--big"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      },
+      {
+        "visible": true,
+        "chain": [
+          "A.social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill",
+          "LI.social__item social__item--image zen ",
+          "UL.social__items social__items--size-large social__items--type-icon",
+          "DIV.social  social--picture-image",
+          "DIV.footer__social footer--mw-290 footer__info-item social-dark ",
+          "DIV.footer__info--part-right line-block__item flex-100-1200",
+          "DIV.line-block line-block--48 line-block--align-normal",
+          "DIV.footer__info footer__info--row"
+        ],
+        "html": "<a class=\"social__link fill-theme-hover banner-light-icon-fill menu-light-icon-fill\" href=\"https://www.dzen.ru/id/623f62a8454e302b1f7967fd\" target=\"_blank\" rel=\"nofollow\" title=\"Яндекс Дзен\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+      }
+    ],
+    "cookie": [],
+    "socialsHeader": [
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item  "
+      },
+      {
+        "href": "https://vk.com/vashadvokatmoskva",
+        "visible": false,
+        "parent": "social__item social__item--image vk "
+      },
+      {
+        "href": "https://t.me/VashAdvokatMoskva",
+        "visible": false,
+        "parent": "social__item social__item--image tel "
+      },
+      {
+        "href": "https://wa.me/79771922549",
+        "visible": false,
+        "parent": "social__item social__item--image wh "
+      },
+      {
+        "href": "https://www.dzen.ru/id/623f62a8454e302b1f7967fd",
+        "visible": false,
+        "parent": "social__item social__item--image zen "
+      }
+    ],
+    "bodyClass": " site_s1   header_padding-146 side_left region_confirm_top header_fill_light bg_none all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_always title_position_left mmenu_leftside mheader-v1 footer-v2 fill_bg_ header-v1 title-v1 bottom-icons-panel_y with_cabinet with_phones theme-dark",
+    "cookieStorage": {
+      "cookies": "prefers-color-scheme=light; _ym_debug=null; scroll_block=null; BITRIX_SM_GUEST_ID=77718; BITRIX_SM_LAST_VISIT=21.12.2026%2012%3A11%3A40; BITRIX_CONVERSION_CONTEXT_s1=%7B%22ID%22%3A7%2C%22EXPIRE%22%3A1797886740%2C%22UNIQUE%22%3A%5B%22conversion_visit_day%22%5D%7D; _ym_uid=1797844302513113176; _ym_d=1797844302; _ym_isad=2; _ym_visorc=b",
+      "ls": [
+        "_ym_retryReqs",
+        "_ym108449300:0_reqNum",
+        "_ym_jn",
+        "_ym_wv2rf:108449300:0",
+        "bx-compositeCache",
+        "_ym108449300_lsid",
+        "_ym_uid",
+        "_ym108449300_lastHit"
+      ]
+    },
+    "loadMs": 2453,
+    "errors": [],
+    "logo": {
+      "src": "https://vash-advokat-moskva.ru/upload/CAllcorp3/df2/5ckhlz4elu7ykm0d67hpg1ak21bumn20.webp",
+      "nw": 96,
+      "nh": 55,
+      "x": 59,
+      "y": 6,
+      "w": 87.265625,
+      "h": 49.984375,
+      "hat": {
+        "x": 111.48824310302734,
+        "y": -0.5594587326049805,
+        "w": 22.119300842285156,
+        "h": 20.57883071899414
+      }
+    },
+    "zenVisible": false,
+    "popupTimeout": "2592000",
+    "lsPopup": [],
+    "scripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js",
+      "https://mc.yandex.ru/metrika/tag.js?id=108449300"
+    ]
+  }
+}
