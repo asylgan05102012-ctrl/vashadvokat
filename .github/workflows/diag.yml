@@ -1,4 +1,4 @@
-# Временная диагностика шапки, cookie-плашки и скорости.
+# Временная диагностика в настоящем браузере + Lighthouse. Результаты — в ветку diag-output.
 name: Диагностика
 
 on:
@@ -6,36 +6,37 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/diag.yml"
+      - ".github/scripts/browse.js"
+
+permissions:
+  contents: write
 
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      - name: Страницы
-        run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          curl -sL -A "$UA" https://vash-advokat-moskva.ru/ -o home.html
-          curl -sL -A "$UA" https://vash-advokat-moskva.ru/company/ -o company.html
-          curl -sIL -A "$UA" https://vash-advokat-moskva.ru/company/index.php | grep -iE "^(HTTP|location)"
-          for f in home company; do
-            echo "================ $f: размер $(wc -c < $f.html)"
-            echo "--- Войти/кабинет:"
-            grep -noE '.{200}(Войти|Личный кабинет).{200}' $f.html | head -6
-            echo "--- Дзен:"
-            grep -noiE '.{300}(dzen|zen\.yandex).{200}' $f.html | head -4
-          done
-          echo "--- cookie (главная):"
-          grep -noiE '.{250}cookie.{250}' home.html | head -12
-          echo "--- скрипты с cookie:"
-          grep -oE 'src="[^"]+\.js[^"]*"' home.html | head -60
-          echo "--- соцсети шапка: блоки"
-          grep -noE 'class="[^"]*(social|soc-)[^"]*"' home.html | head -30
-
       - uses: actions/checkout@v4
-      - name: Скорость (PageSpeed)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Браузер
         run: |
-          for s in mobile desktop; do
-            curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://vash-advokat-moskva.ru/&strategy=$s&category=performance" -o ps-$s.json
-            python3 .github/scripts/ps.py "$s"
-          done
+          npm i --no-save --silent puppeteer@23 lighthouse@12 >/dev/null 2>&1
+          node .github/scripts/browse.js
+      - name: Lighthouse
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('puppeteer').executablePath())")
+          npx lighthouse https://vash-advokat-moskva.ru/ --only-categories=performance --output=json --output-path=diag-out/lh-mobile.json --chrome-flags="--headless=new --no-sandbox" --quiet || true
+          npx lighthouse https://vash-advokat-moskva.ru/ --preset=desktop --only-categories=performance --output=json --output-path=diag-out/lh-desktop.json --chrome-flags="--headless=new --no-sandbox" --quiet || true
+      - name: Сохранить в ветку diag-output
+        run: |
+          mkdir -p /tmp/o && cp -r diag-out/* /tmp/o/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan diag-output
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/o/* .
+          git add -A && git commit -qm "diag $(date -u +%F-%T)"
+          git push -f origin diag-output
