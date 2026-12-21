@@ -148,6 +148,8 @@ jobs:
           for u in / /services/ /company/staff/; do
             curl -sL -A "Mozilla/5.0" "https://vash-advokat-moskva.ru$u" -o p.html -w "$u -> HTTP %{http_code}\n"
             echo "  схема: $(grep -oE 'theme-(light|dark|default)' p.html | head -1)"
+            css=$(grep -oE 'href="/bitrix/cache/css/[^"]*template_[^"]*"' p.html | head -1 | cut -d'"' -f2)
+            [ -n "$css" ] && echo "  индиго в стилях: $(curl -s "https://vash-advokat-moskva.ru$css" | grep -c '1d273f')"
             echo "  title: $(grep -oE '<title>[^<]*' p.html | head -1 | cut -c8-)"
             echo "  canonical: $(grep -oE 'rel="canonical" href="[^"]+"' p.html | head -1)"
             echo "  JSON-LD блоков: $(grep -c 'application/ld+json' p.html)"

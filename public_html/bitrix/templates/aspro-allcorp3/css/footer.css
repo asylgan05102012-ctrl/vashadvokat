@@ -3,7 +3,7 @@
   --d2d_dark_light: var(--light, #2d2d2d) var(--dark, #121212);
   --d3_dark_light: var(--light, #333333) var(--dark, #121212);
   --df4_dark_light: var(--light, #f4f4f4) var(--dark, #121212);
-  --d1b_dark_light: var(--light, #333) var(--dark, #1b1b1b);
+  --d1b_dark_light: var(--light, #333) var(--dark, #1d273f);
   --d6t9_dark_light: var(--light, #666) var(--dark, #999);
   --d3t9_dark_light: var(--light, #333) var(--dark, #999);
   --df_opacity_dark_light: var(--light, #ffffff1a) var(--dark, #3a3a3a);
