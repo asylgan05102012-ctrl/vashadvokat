@@ -5,6 +5,7 @@ const fs = require('fs');
 const SITE = 'https://vash-advokat-moskva.ru';
 const pages = ['/', '/company/'];
 const views = {
+  wide: { width: 1920, height: 1000, deviceScaleFactor: 1, isMobile: false },
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false },
   mobile: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
@@ -27,7 +28,11 @@ fs.mkdirSync(out, { recursive: true });
       const t0 = Date.now();
       await page.goto(SITE + path, { waitUntil: 'networkidle2', timeout: 90000 });
       const loadMs = Date.now() - t0;
-      await new Promise((r) => setTimeout(r, 4000));
+      await new Promise((r) => setTimeout(r, 6000));
+      await page.evaluate(() => window.scrollBy(0, 800));
+      await new Promise((r) => setTimeout(r, 12000));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await new Promise((r) => setTimeout(r, 1500));
       const tag = `${vname}${path === '/' ? '-home' : path.replace(/\//g, '-').replace(/-$/, '')}`;
       await page.screenshot({ path: `${out}/${tag}.png` });
 
@@ -52,9 +57,9 @@ fs.mkdirSync(out, { recursive: true });
           res.zen.push({ visible: vis(el), chain, html: short(el) });
         });
         document.querySelectorAll('body *').forEach((el) => {
-          if (el.childElementCount < 8 && /cookie|куки|файлы cookie/i.test(el.textContent) && el.textContent.length < 600) {
+          if (el.childElementCount < 8 && /cookie|куки/i.test(el.textContent) && el.textContent.length < 800 && !['SCRIPT','STYLE'].includes(el.tagName)) {
             const s = getComputedStyle(el);
-            if ((s.position === 'fixed' || s.position === 'sticky') && vis(el)) res.cookie.push({ html: el.outerHTML.slice(0, 1500), id: el.id, cls: el.className.toString() });
+            res.cookie.push({ pos: s.position, vis: vis(el), tag: el.tagName, html: el.outerHTML.slice(0, 1200), id: el.id, cls: el.className.toString() });
           }
         });
         // соцсети в шапке
